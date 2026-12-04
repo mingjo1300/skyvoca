@@ -16,6 +16,7 @@
     --gold: #fbbf24;
     --green: #34d399;
     --red: #f87171;
+    --purple: #a78bfa;
     --text: #f1f5f9;
     --muted: #94a3b8;
   }
@@ -37,17 +38,15 @@
 
   /* Header */
   .header {
-    padding: 14px 16px 10px;
-    background: rgba(11, 21, 40, 0.95);
+    padding: 13px 16px 10px;
+    background: rgba(11, 21, 40, 0.96);
     border-bottom: 1px solid #22375e;
     position: sticky; top: 0; z-index: 20;
   }
-  .header-top {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .airline-badge {
     display: flex; align-items: center; gap: 6px;
-    font-weight: 800; font-size: 16px; color: #fff;
+    font-weight: 800; font-size: 15px; color: #fff;
     cursor: pointer; padding: 4px 8px; border-radius: 8px;
     background: rgba(56, 189, 248, 0.12);
     border: 1px solid rgba(56, 189, 248, 0.3);
@@ -57,138 +56,133 @@
     background: rgba(251, 191, 36, 0.15);
     border: 1px solid rgba(251, 191, 36, 0.4);
     color: var(--gold);
-    font-weight: 800; font-size: 15px;
+    font-weight: 800; font-size: 14px;
     padding: 5px 11px; border-radius: 20px;
   }
   .xp-row {
-    margin-top: 8px;
-    display: flex; align-items: center; gap: 8px;
+    margin-top: 8px; display: flex; align-items: center; gap: 8px;
     font-size: 12px; color: var(--muted);
   }
   .lv-pill {
     background: var(--accent); color: #081224;
     font-weight: 800; padding: 2px 7px; border-radius: 6px; font-size: 11px;
   }
-  .xp-bar {
-    flex: 1; height: 8px; background: #1e3257; border-radius: 99px; overflow: hidden;
-  }
-  .xp-fill {
-    height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399);
-    width: 0%; transition: width 0.35s ease;
-  }
+  .xp-bar { flex: 1; height: 8px; background: #1e3257; border-radius: 99px; overflow: hidden; }
+  .xp-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); width: 0%; transition: width 0.35s ease; }
 
-  /* Main Content */
-  .main {
-    flex: 1; padding: 14px 16px 86px;
-    overflow-y: auto;
-  }
+  /* Main */
+  .main { flex: 1; padding: 14px 15px 88px; overflow-y: auto; }
   .section-title {
-    font-size: 14px; font-weight: 800; color: var(--accent);
-    letter-spacing: 0.4px; margin: 4px 0 10px;
+    font-size: 13px; font-weight: 800; color: var(--accent);
+    letter-spacing: 0.3px; margin: 6px 0 9px;
     display: flex; justify-content: space-between; align-items: center;
   }
 
-  /* Cards */
+  /* Active Plane Card */
   .card {
-    background: var(--card);
-    border: 1px solid #243b63;
-    border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 12px;
+    background: var(--card); border: 1px solid #243b63;
+    border-radius: 16px; padding: 13px 14px; margin-bottom: 12px;
   }
   .active-plane-card {
     background: linear-gradient(135deg, #162a4d 0%, #1d3a68 100%);
     border: 1px solid #355d99;
-    display: flex; align-items: center; gap: 14px;
+    display: flex; align-items: center; gap: 12px;
   }
   .plane-emblem {
-    width: 62px; height: 62px; border-radius: 14px;
+    width: 56px; height: 56px; border-radius: 14px;
     background: rgba(56, 189, 248, 0.15);
     display: flex; align-items: center; justify-content: center;
-    font-size: 32px; flex-shrink: 0;
+    font-size: 30px; flex-shrink: 0;
   }
-  .plane-meta h3 { margin: 0 0 4px; font-size: 17px; color: #fff; }
-  .plane-meta p { margin: 0; font-size: 12px; color: #cbd5e1; line-height: 1.4; }
-  .stat-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .plane-meta h3 { margin: 0 0 3px; font-size: 16px; color: #fff; }
+  .plane-meta p { margin: 0; font-size: 12px; color: #cbd5e1; }
+  .stat-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .tag {
-    font-size: 11px; font-weight: 700;
-    padding: 3px 7px; border-radius: 6px;
-    background: rgba(11, 21, 40, 0.55); color: var(--gold);
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    background: rgba(11, 21, 40, 0.6); color: var(--gold);
   }
   .tag.blue { color: var(--accent); }
   .tag.green { color: var(--green); }
 
-  /* Route List */
-  .route-item {
-    background: var(--card);
-    border: 1px solid #243b63;
-    border-radius: 14px;
-    padding: 13px 14px;
-    margin-bottom: 10px;
-    display: flex; justify-content: space-between; align-items: center;
-    cursor: pointer; transition: transform 0.1s, border-color 0.2s;
+  /* Mission Cards */
+  .mission-card {
+    background: var(--card); border: 1.5px solid #26406b;
+    border-radius: 15px; padding: 13px 14px; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    cursor: pointer; transition: transform 0.1s;
   }
-  .route-item:active { transform: scale(0.98); }
-  .route-item.locked { opacity: 0.45; cursor: not-allowed; }
-  .route-item.repair {
-    background: linear-gradient(135deg, #2d1b2e 0%, #3d1e30 100%);
+  .mission-card:active { transform: scale(0.98); }
+  .mission-card.blackbox {
+    background: linear-gradient(135deg, #2b192e 0%, #3d1d32 100%);
     border-color: #f87171;
   }
-  .route-code { font-size: 16px; font-weight: 800; color: #fff; }
-  .route-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .m-title { font-size: 15px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px; }
+  .m-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
   .fly-btn {
     background: var(--accent); color: #061326;
-    font-weight: 800; font-size: 13px;
-    padding: 9px 14px; border-radius: 10px; border: none;
-    flex-shrink: 0;
+    font-weight: 800; font-size: 12px;
+    padding: 9px 13px; border-radius: 10px; border: none; flex-shrink: 0;
   }
-  .route-item.repair .fly-btn { background: var(--red); color: #fff; }
-  .route-item.locked .fly-btn { background: #334155; color: #94a3b8; }
+  .mission-card.blackbox .fly-btn { background: var(--red); color: #fff; }
 
-  /* Hangar & Service Shop */
+  /* Crossword Selector Row */
+  .cw-grid-btns {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+  }
+  .cw-unit-btn {
+    background: #1a284d; border: 1.5px solid #4f5d95; color: #fff;
+    border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer;
+  }
+  .cw-unit-btn.done { border-color: var(--green); background: #13313d; }
+  .cw-unit-btn strong { display: block; font-size: 14px; color: var(--accent); }
+  .cw-unit-btn span { font-size: 11px; color: #cbd5e1; }
+
+  /* Shop & Hangar */
   .shop-item {
-    background: var(--card);
-    border: 1px solid #243b63;
-    border-radius: 14px;
-    padding: 13px;
-    margin-bottom: 10px;
+    background: var(--card); border: 1px solid #243b63;
+    border-radius: 14px; padding: 12px 13px; margin-bottom: 10px;
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
   }
   .shop-item.equipped { border-color: var(--green); background: #122b38; }
-  .shop-left { display: flex; align-items: center; gap: 12px; flex: 1; }
+  .shop-left { display: flex; align-items: center; gap: 11px; flex: 1; }
   .shop-icon {
-    width: 48px; height: 48px; border-radius: 12px;
+    width: 46px; height: 46px; border-radius: 12px;
     background: #1e3357; display: flex; align-items: center; justify-content: center;
-    font-size: 26px; flex-shrink: 0;
+    font-size: 24px; flex-shrink: 0;
   }
-  .shop-title { font-size: 15px; font-weight: 800; color: #fff; }
+  .shop-title { font-size: 14px; font-weight: 800; color: #fff; }
   .shop-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
   .btn {
     border: none; border-radius: 10px; padding: 9px 12px;
-    font-weight: 800; font-size: 13px; cursor: pointer;
-    flex-shrink: 0; transition: transform 0.1s;
+    font-weight: 800; font-size: 12px; cursor: pointer; flex-shrink: 0;
   }
-  .btn:active { transform: scale(0.95); }
   .btn-buy { background: var(--gold); color: #1c1300; }
   .btn-equip { background: var(--accent); color: #051326; }
   .btn-equipped { background: var(--green); color: #05261b; }
   .btn-disabled { background: #263859; color: #64748b; cursor: not-allowed; }
 
-  /* Wordbook */
+  /* Wordbook Filter & List */
+  .filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+  .f-pill {
+    background: #18294a; border: 1px solid #2b4575; color: #cbd5e1;
+    padding: 6px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    white-space: nowrap; cursor: pointer;
+  }
+  .f-pill.active { background: var(--accent); color: #071326; border-color: var(--accent); }
   .word-row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 11px 12px; border-bottom: 1px solid #1f3356;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 11px 6px; border-bottom: 1px solid #1f3356;
   }
   .word-row:last-child { border-bottom: none; }
-  .w-en { font-size: 16px; font-weight: 800; color: #fff; }
-  .w-ko { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
-  .w-status { font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
-  .st-ok { background: rgba(52, 211, 153, 0.16); color: var(--green); }
-  .st-warn { background: rgba(248, 113, 113, 0.2); color: var(--red); }
-  .st-new { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+  .w-en { font-size: 15px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .w-def { font-size: 12px; color: var(--accent); margin-top: 2px; }
+  .w-ko { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .badge-core { font-size: 10px; background: rgba(251, 191, 36, 0.2); color: var(--gold); padding: 2px 6px; border-radius: 5px; }
+  .badge-bb { font-size: 10px; background: rgba(248, 113, 113, 0.22); color: var(--red); padding: 2px 6px; border-radius: 5px; }
+  .badge-ok { font-size: 10px; background: rgba(52, 211, 153, 0.18); color: var(--green); padding: 2px 6px; border-radius: 5px; }
   .spk-mini {
     background: #1f355c; border: none; color: #fff;
-    width: 34px; height: 34px; border-radius: 9px; font-size: 16px; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 9px; font-size: 15px; cursor: pointer; flex-shrink: 0;
   }
 
   /* Bottom Nav */
@@ -203,13 +197,12 @@
   .nav-btn {
     background: none; border: none; color: var(--muted);
     display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 6px 4px; font-size: 11px; font-weight: 700; cursor: pointer;
-    border-radius: 10px;
+    padding: 6px 4px; font-size: 11px; font-weight: 700; cursor: pointer; border-radius: 10px;
   }
-  .nav-btn span.ico { font-size: 20px; }
+  .nav-btn span.ico { font-size: 19px; }
   .nav-btn.active { color: var(--accent); background: rgba(56, 189, 248, 0.1); }
 
-  /* Flight Screen Overlay */
+  /* Flight Overlay */
   .flight-overlay {
     position: fixed; inset: 0;
     background: linear-gradient(180deg, #081226 0%, #102447 100%);
@@ -218,125 +211,160 @@
   .flight-overlay.show { display: flex; }
   .flight-wrap {
     width: 100%; max-width: 480px; height: 100%;
-    padding: 16px; display: flex; flex-direction: column;
+    padding: 14px 15px; display: flex; flex-direction: column; overflow-y: auto;
   }
-  .flight-top {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 12px;
-  }
+  .flight-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .abort-btn {
     background: #1f3356; color: #cbd5e1; border: none;
-    padding: 7px 12px; border-radius: 8px; font-weight: 700; font-size: 13px;
+    padding: 7px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;
   }
-  .hud-pills { display: flex; gap: 8px; align-items: center; }
-  .pill {
-    padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 800;
-    background: #182b4d; color: #fff;
-  }
+  .hud-pills { display: flex; gap: 6px; align-items: center; }
+  .pill { padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 800; background: #182b4d; color: #fff; }
   .pill.combo { background: rgba(251, 191, 36, 0.2); color: var(--gold); border: 1px solid var(--gold); }
   .pill.shield { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
 
-  /* Radar Progress Track */
+  /* Radar Track */
   .radar-box {
-    background: #0d1d38; border: 1px solid #243e6b; border-radius: 14px;
-    padding: 12px 14px; margin-bottom: 16px;
+    background: #0d1d38; border: 1px solid #243e6b; border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 12px;
   }
   .radar-labels {
-    display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--accent);
-    margin-bottom: 8px;
+    display: flex; justify-content: space-between; font-size: 11px; font-weight: 800;
+    color: var(--accent); margin-bottom: 6px;
   }
-  .track {
-    position: relative; height: 8px; background: #1c3257; border-radius: 99px;
-  }
-  .track-fill {
-    height: 100%; background: linear-gradient(90deg, #38bdf8, #fbbf24);
-    border-radius: 99px; width: 0%; transition: width 0.3s ease;
-  }
-  .track-plane {
-    position: absolute; top: 50%; transform: translate(-50%, -50%);
-    font-size: 20px; transition: left 0.3s ease; left: 0%;
-  }
+  .track { position: relative; height: 7px; background: #1c3257; border-radius: 99px; }
+  .track-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #fbbf24); border-radius: 99px; width: 0%; transition: width 0.3s ease; }
+  .track-plane { position: absolute; top: 50%; transform: translate(-50%, -50%); font-size: 18px; transition: left 0.3s ease; left: 0%; }
 
-  /* Quiz Card */
+  /* Quiz & Cloze Card */
   .quiz-card {
     background: var(--card); border: 1px solid #2c4a7c;
-    border-radius: 20px; padding: 26px 18px;
-    text-align: center; margin-bottom: 16px;
-    position: relative;
+    border-radius: 18px; padding: 18px 15px;
+    text-align: center; margin-bottom: 12px; position: relative;
   }
-  .quiz-step { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
-  .quiz-word {
-    font-size: 36px; font-weight: 900; color: #fff; letter-spacing: 0.5px;
-    margin: 6px 0 12px; word-break: break-word;
+  .quiz-step { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+  .quiz-word { font-size: 30px; font-weight: 900; color: #fff; margin: 4px 0 8px; }
+  .quiz-def { font-size: 17px; font-weight: 800; color: #e2e8f0; line-height: 1.45; margin: 6px 0 10px; }
+  .reading-passage {
+    text-align: left; font-size: 14px; line-height: 1.65; color: #e2e8f0;
+    background: #0d1a30; border: 1px solid #263f6b; border-radius: 12px;
+    padding: 12px; margin: 6px 0 10px;
+  }
+  .blank-slot {
+    display: inline-block; min-width: 72px; padding: 1px 8px;
+    border-bottom: 2.5px solid var(--gold); color: var(--gold);
+    font-weight: 900; text-align: center; background: rgba(251, 191, 36, 0.12);
+    border-radius: 4px;
   }
   .speak-btn {
-    background: rgba(56, 189, 248, 0.16);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    color: var(--accent); font-weight: 800; font-size: 14px;
-    padding: 8px 16px; border-radius: 99px; cursor: pointer;
+    background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45);
+    color: var(--accent); font-weight: 800; font-size: 12px;
+    padding: 6px 13px; border-radius: 99px; cursor: pointer;
   }
   .float-reward {
-    position: absolute; top: 14px; right: 16px;
-    font-size: 18px; font-weight: 900; color: var(--gold);
+    position: absolute; top: 10px; right: 14px;
+    font-size: 16px; font-weight: 900; color: var(--gold);
     opacity: 0; transition: all 0.4s ease;
   }
   .float-reward.pop { opacity: 1; transform: translateY(-8px); }
 
-  /* Options */
-  .options {
-    display: grid; grid-template-columns: 1fr; gap: 10px;
-  }
+  .options { display: grid; grid-template-columns: 1fr; gap: 9px; }
   .opt-btn {
     background: var(--card2); border: 2px solid #2a4472;
-    color: #fff; font-size: 18px; font-weight: 800;
-    padding: 16px 14px; border-radius: 14px;
-    cursor: pointer; transition: transform 0.08s, background 0.15s, border-color 0.15s;
+    color: #fff; font-size: 16px; font-weight: 800;
+    padding: 14px 13px; border-radius: 13px; cursor: pointer;
+    text-align: center; line-height: 1.35;
   }
-  .opt-btn:active { transform: scale(0.98); }
-  .opt-btn.correct { background: #0f4c3a; border-color: var(--green); color: #fff; }
-  .opt-btn.wrong { background: #521b24; border-color: var(--red); color: #fff; }
+  .opt-btn.correct { background: #0f4c3a; border-color: var(--green); }
+  .opt-btn.wrong { background: #521b24; border-color: var(--red); }
 
-  .feedback-bar {
-    margin-top: 14px; text-align: center; min-height: 26px;
-    font-size: 14px; font-weight: 800;
+  /* Spelling Cockpit */
+  .spell-slots {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 6px;
+    margin: 12px 0;
   }
+  .s-box {
+    width: 30px; height: 38px; border-radius: 8px;
+    background: #0d1a30; border: 2px solid #35548a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; font-weight: 900; color: #fff; text-transform: lowercase;
+  }
+  .s-box.filled { border-color: var(--accent); background: #162b4d; }
+  .s-box.good { border-color: var(--green); background: #0f4c3a; color: var(--green); }
+  .s-box.bad { border-color: var(--red); background: #521b24; color: var(--red); }
 
-  /* Result Modal */
+  .kbd {
+    margin-top: auto; padding-top: 8px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .kbd-row { display: flex; justify-content: center; gap: 4px; }
+  .key-btn {
+    flex: 1; max-width: 42px; height: 42px;
+    background: #1e3359; border: 1px solid #345287; border-radius: 8px;
+    color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .key-btn:active { background: var(--accent); color: #061326; }
+  .key-btn.wide { max-width: 78px; font-size: 13px; background: #263f6e; }
+  .key-btn.submit { max-width: 96px; font-size: 13px; background: var(--green); color: #05261b; border: none; }
+
+  /* Crossword Board */
+  .cw-board-wrap {
+    background: #0d1a30; border: 1px solid #284270; border-radius: 14px;
+    padding: 10px; display: flex; justify-content: center; margin-bottom: 10px;
+  }
+  .cw-grid { display: grid; gap: 3px; }
+  .cw-cell {
+    width: 30px; height: 30px; border-radius: 5px;
+    position: relative; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900; text-transform: uppercase;
+  }
+  .cw-cell.empty { background: transparent; }
+  .cw-cell.active-cell {
+    background: #1b2f54; border: 1.5px solid #3c5d99; color: #fff; cursor: pointer;
+  }
+  .cw-cell.word-hi { background: #233e6e; border-color: var(--accent); }
+  .cw-cell.cursor-hi { background: #38bdf8; color: #061326; border-color: #fff; }
+  .cw-cell.word-done { background: #104939; border-color: var(--green); color: #a7f3d0; }
+  .cw-num {
+    position: absolute; top: 1px; left: 3px;
+    font-size: 9px; font-weight: 800; color: var(--gold); line-height: 1;
+  }
+  .cw-clue-box {
+    background: var(--card); border: 1.5px solid var(--accent);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+  }
+  .cw-clue-head { font-size: 11px; font-weight: 800; color: var(--gold); margin-bottom: 3px; }
+  .cw-clue-text { font-size: 14px; font-weight: 700; color: #fff; }
+
+  .feedback-bar { margin-top: 8px; text-align: center; min-height: 22px; font-size: 13px; font-weight: 800; }
+
+  /* Modal */
   .modal-bg {
-    position: fixed; inset: 0; background: rgba(4, 10, 22, 0.82);
+    position: fixed; inset: 0; background: rgba(4, 10, 22, 0.84);
     z-index: 80; display: none; align-items: center; justify-content: center; padding: 18px;
   }
   .modal-bg.show { display: flex; }
   .modal {
-    width: 100%; max-width: 380px;
-    background: #142442; border: 2px solid var(--accent);
-    border-radius: 20px; padding: 22px 18px; text-align: center;
+    width: 100%; max-width: 380px; background: #142442; border: 2px solid var(--accent);
+    border-radius: 20px; padding: 20px 18px; text-align: center;
   }
-  .modal h2 { margin: 0 0 6px; font-size: 22px; color: var(--gold); }
-  .modal-sub { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; }
+  .modal h2 { margin: 0 0 6px; font-size: 21px; color: var(--gold); }
+  .modal-sub { font-size: 13px; color: #cbd5e1; margin-bottom: 14px; }
   .receipt {
-    background: #0d1a30; border-radius: 12px; padding: 12px 14px;
-    text-align: left; margin-bottom: 16px; font-size: 14px;
+    background: #0d1a30; border-radius: 12px; padding: 11px 13px;
+    text-align: left; margin-bottom: 14px; font-size: 13px;
   }
-  .receipt-row {
-    display: flex; justify-content: space-between; padding: 5px 0;
-    border-bottom: 1px dashed #253d68;
-  }
-  .receipt-row:last-child { border-bottom: none; font-weight: 900; color: var(--gold); font-size: 16px; padding-top: 8px; }
+  .receipt-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #253d68; }
+  .receipt-row:last-child { border-bottom: none; font-weight: 900; color: var(--gold); font-size: 15px; padding-top: 7px; }
   .modal-btn {
-    width: 100%; padding: 14px; border: none; border-radius: 12px;
-    background: var(--accent); color: #051326; font-size: 16px; font-weight: 900; cursor: pointer;
-  }
-  .toggle-row {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 10px;
+    width: 100%; padding: 13px; border: none; border-radius: 12px;
+    background: var(--accent); color: #051326; font-size: 15px; font-weight: 900; cursor: pointer;
   }
 </style>
 </head>
 <body>
 
 <div class="app">
-  <!-- 상단 상태바 -->
   <div class="header">
     <div class="header-top">
       <div class="airline-badge" onclick="renameAirline()">
@@ -353,721 +381,296 @@
     </div>
   </div>
 
-  <!-- 메인 화면 -->
   <div class="main" id="mainView"></div>
 
-  <!-- 하단 탭 -->
   <div class="nav">
-    <button class="nav-btn active" onclick="switchTab('flight', this)">
-      <span class="ico">🛫</span><span>운항</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('hangar', this)">
-      <span class="ico">✈️</span><span>격납고</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('service', this)">
-      <span class="ico">🛎️</span><span>서비스</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('words', this)">
-      <span class="ico">📖</span><span>단어장</span>
-    </button>
+    <button class="nav-btn active" onclick="switchTab('flight', this)"><span class="ico">🛫</span><span>운항</span></button>
+    <button class="nav-btn" onclick="switchTab('hangar', this)"><span class="ico">✈️</span><span>격납고</span></button>
+    <button class="nav-btn" onclick="switchTab('service', this)"><span class="ico">🛎️</span><span>서비스</span></button>
+    <button class="nav-btn" onclick="switchTab('words', this)"><span class="ico">📖</span><span>단어장</span></button>
   </div>
 </div>
 
-<!-- 비행(퀴즈) 화면 -->
+<!-- 비행(학습) 화면 -->
 <div class="flight-overlay" id="flightOverlay">
-  <div class="flight-wrap">
-    <div class="flight-top">
-      <button class="abort-btn" onclick="abortFlight()">← 회항</button>
-      <div class="hud-pills">
-        <div class="pill shield" id="hudShield">🛡️ 0</div>
-        <div class="pill combo" id="hudCombo">🔥 0 COMBO</div>
-      </div>
-    </div>
-
-    <div class="radar-box">
-      <div class="radar-labels">
-        <span id="radarRoute">GMP ✈ CJU</span>
-        <span id="radarPlane">세스나 172</span>
-      </div>
-      <div class="track">
-        <div class="track-fill" id="trackFill"></div>
-        <div class="track-plane" id="trackPlane">✈️</div>
-      </div>
-    </div>
-
-    <div class="quiz-card">
-      <div class="float-reward" id="floatReward">+$50</div>
-      <div class="quiz-step" id="quizStep">단어 1 / 5</div>
-      <div class="quiz-word" id="quizWord">airport</div>
-      <button class="speak-btn" onclick="speakCurrentWord()">🔊 발음 다시 듣기</button>
-    </div>
-
-    <div class="options" id="optionsBox"></div>
-    <div class="feedback-bar" id="feedbackBar"></div>
-  </div>
+  <div class="flight-wrap" id="flightWrap"></div>
 </div>
 
-<!-- 운항 정산 결과창 -->
+<!-- 정산 결과창 -->
 <div class="modal-bg" id="resultModal">
   <div class="modal">
     <h2 id="resTitle">🛬 착륙 성공!</h2>
-    <div class="modal-sub" id="resSub">승객들이 매우 만족했습니다!</div>
+    <div class="modal-sub" id="resSub"></div>
     <div class="receipt" id="resReceipt"></div>
     <button class="modal-btn" onclick="closeResult()">확인</button>
   </div>
 </div>
 
 <script>
-// === WORD_BANK_START ===
+// ================= 교재 전체 단어 (Unit 5~7, 561~620번 총 60단어) =================
 const WORD_BANK = [
-  { w: "airport", m: "공항" },
-  { w: "airplane", m: "비행기" },
-  { w: "ticket", m: "표, 티켓" },
-  { w: "travel", m: "여행하다" },
-  { w: "cloud", m: "구름" },
-  { w: "sky", m: "하늘" },
-  { w: "wing", m: "날개" },
-  { w: "pilot", m: "조종사" },
-  { w: "fast", m: "빠른" },
-  { w: "high", m: "높은" },
-  { w: "safe", m: "안전한" },
-  { w: "arrive", m: "도착하다" },
-  { w: "world", m: "세계" },
-  { w: "map", m: "지도" },
-  { w: "weather", m: "날씨" },
-  { w: "wind", m: "바람" },
-  { w: "island", m: "섬" },
-  { w: "ocean", m: "바다, 대양" },
-  { w: "mountain", m: "산" },
-  { w: "bridge", m: "다리" },
-  { w: "station", m: "역, 정거장" },
-  { w: "engine", m: "엔진" },
-  { w: "window", m: "창문" },
-  { w: "seat", m: "좌석" },
-  { w: "baggage", m: "수하물, 짐" },
-  { w: "passport", m: "여권" },
-  { w: "country", m: "나라" },
-  { w: "city", m: "도시" },
-  { w: "tomorrow", m: "내일" },
-  { w: "today", m: "오늘" },
-  { w: "morning", m: "아침" },
-  { w: "night", m: "밤" },
-  { w: "dream", m: "꿈" },
-  { w: "future", m: "미래" },
-  { w: "heavy", m: "무거운" },
-  { w: "light", m: "가벼운, 빛" },
-  { w: "strong", m: "강한" },
-  { w: "check", m: "확인하다" },
-  { w: "ready", m: "준비된" },
-  { w: "wonderful", m: "멋진, 훌륭한" }
-];
-// === WORD_BANK_END ===
+  // Unit 5 Part A (561~570)
+  { w: "airplane",      u: 5, def: "a flying machine", ko: "비행기", core: false, ex: "The airplane flies through the sky." },
+  { w: "airport",       u: 5, def: "a place where airplanes arrive and leave", ko: "공항", core: false, ex: "The airplane arrived at the airport early." },
+  { w: "culture",       u: 5, def: "the way of life of a group of people", ko: "문화", core: true,  ex: "Melissa went to Japan to learn about its unique culture." },
+  { w: "decide",        u: 5, def: "to make a choice", ko: "결정하다, 결심하다", core: true,  ex: "She decided to wear the blue shirt to the event." },
+  { w: "leave",         u: 5, def: "to go away from", ko: "떠나다", core: false, ex: "They are leaving their office to go home." },
+  { w: "modern",        u: 5, def: "of the latest kind", ko: "현대의, 최신식의", core: false, ex: "I saw Jeff's modern house in a magazine." },
+  { w: "order",         u: 5, def: "to ask for food or drink at a restaurant", ko: "주문하다", core: false, ex: "They took the waiter's advice and ordered fish for dinner." },
+  { w: "sand",          u: 5, def: "very tiny pieces of rock", ko: "모래", core: false, ex: "Olivia wrote a message in the sand." },
+  { w: "spot",          u: 5, def: "an area, place, or location", ko: "장소, 지점", core: false, ex: "The beach is a popular spot in the summer." },
+  { w: "strange",       u: 5, def: "different from what is usual", ko: "이상한, 낯선", core: true,  ex: "The strange animal looks like it is dancing." },
 
-// 기종 데이터 (실제 항공기 기반)
-const PLANES = [
-  { id: "c172", name: "세스나 172", icon: "🛩️", seats: 4, mult: 1.0, cost: 0, desc: "첫 시작을 함께하는 경비행기" },
-  { id: "atr72", name: "ATR-72", icon: "Prop ✈️", seats: 70, mult: 1.3, cost: 300, desc: "단거리 섬 노선에 강한 프로펠러기" },
-  { id: "a320", name: "에어버스 A320neo", icon: "✈️", seats: 180, mult: 1.7, cost: 800, desc: "연비 최고! 인기 만점 중거리 여객기" },
-  { id: "b737", name: "보잉 737 MAX", icon: "🛫", seats: 200, mult: 2.2, cost: 1500, desc: "전 세계 하늘을 누비는 베스트셀러" },
-  { id: "b787", name: "보잉 787 드림라이너", icon: "🌟", seats: 300, mult: 3.0, cost: 3000, desc: "큰 창문과 조용한 객실의 장거리 기종" },
-  { id: "a350", name: "에어버스 A350", icon: "🦅", seats: 350, mult: 4.0, cost: 5500, desc: "눈매가 멋진 최첨단 장거리 여객기" },
-  { id: "b747", name: "보잉 747-8i 점보", icon: "👑", seats: 460, mult: 5.5, cost: 9000, desc: "2층 객실을 가진 하늘의 여왕" },
-  { id: "a380", name: "에어버스 A380", icon: "🏰", seats: 550, mult: 7.5, cost: 15000, desc: "세계 최대 규모! 하늘 위의 호텔" },
-  { id: "concorde", name: "콩코드 초음속기", icon: "🚀", seats: 100, mult: 10.0, cost: 25000, desc: "마하 2.0으로 날아가는 전설의 기종!" }
+  // Unit 5 Part B (571~580)
+  { w: "bill",          u: 5, def: "a piece of paper money", ko: "지폐", core: false, ex: "Josh folds the bills before he puts them in his pocket." },
+  { w: "blow",          u: 5, def: "to move something with air", ko: "불다", core: false, ex: "Kerri blows the seeds into the air." },
+  { w: "century",       u: 5, def: "one hundred years", ko: "세기, 100년", core: true,  ex: "Bob was born one century ago." },
+  { w: "custom",        u: 5, def: "the usual way of doing something in a culture", ko: "관습, 풍습", core: true,  ex: "It is a custom in many countries to give birthday gifts." },
+  { w: "experience",    u: 5, def: "to see, feel, or do something", ko: "경험하다", core: true,  ex: "They want to experience sleeping in nature." },
+  { w: "international", u: 5, def: "happening in or between two or more countries", ko: "국제적인", core: true,  ex: "Many people attended the international meeting." },
+  { w: "island",        u: 5, def: "a piece of land in the middle of water", ko: "섬", core: true,  ex: "There is no electricity on the island." },
+  { w: "journey",       u: 5, def: "a long trip", ko: "여행, 여정", core: true,  ex: "They are going on a journey through the sand." },
+  { w: "meal",          u: 5, def: "food that is prepared and eaten", ko: "식사", core: false, ex: "She made a terrible meal. No one liked it." },
+  { w: "return",        u: 5, def: "to come back after being away", ko: "돌아오다", core: false, ex: "We are always happy to return home." },
+
+  // Unit 6 Part A (581~590)
+  { w: "actually",      u: 6, def: "in fact; really", ko: "사실은, 실제로", core: true,  ex: "Actually, we do not mind waiting for you at the airport." },
+  { w: "camp",          u: 6, def: "to sleep outside in a tent", ko: "야영하다, 캠핑하다", core: false, ex: "They camped on an island." },
+  { w: "collect",       u: 6, def: "to bring things together into one group", ko: "모으다, 수집하다", core: true,  ex: "She collects shells that she finds in the sand." },
+  { w: "form",          u: 6, def: "to make or build", ko: "만들다, 형성하다", core: false, ex: "He forms a pot with his hands." },
+  { w: "kick",          u: 6, def: "to hit something with your foot", ko: "발로 차다", core: false, ex: "Lee kicked the ball to Henry." },
+  { w: "reach",         u: 6, def: "to stretch out the arm to touch or get with your hand", ko: "손을 뻗다, 닿다", core: true,  ex: "She reaches for the baby." },
+  { w: "review",        u: 6, def: "to look at or study something again", ko: "복습하다, 검토하다", core: true,  ex: "The students review their notes for the exam." },
+  { w: "simple",        u: 6, def: "easy; not difficult", ko: "간단한, 쉬운", core: false, ex: "He solved a simple problem." },
+  { w: "soccer",        u: 6, def: "a sport in which a ball is kicked into a goal to win a point", ko: "축구", core: false, ex: "Soccer is a popular sport in many cultures." },
+  { w: "symbol",        u: 6, def: "a shape with a special meaning", ko: "상징, 기호", core: true,  ex: "A heart shape is a symbol of love." },
+
+  // Unit 6 Part B (591~600)
+  { w: "allow",         u: 6, def: "to let someone do something", ko: "허락하다", core: true,  ex: "Her parents allow her to have a strange hair color." },
+  { w: "bat",           u: 6, def: "a flying animal that hunts at night", ko: "박쥐", core: false, ex: "The bat returns to the forest to hunt for food." },
+  { w: "exercise",      u: 6, def: "to move the body as a way to get healthy", ko: "운동하다", core: true,  ex: "They decided to exercise in the park." },
+  { w: "force",         u: 6, def: "to make people do things they do not want to do", ko: "강요하다, 억지로 시키다", core: true,  ex: "Wayne's mom forced him to eat all of his meal." },
+  { w: "leaf",          u: 6, def: "the flat green part of a plant (plural: leaves)", ko: "나뭇잎", core: true,  ex: "Each kind of plant has unique leaves." },
+  { w: "member",        u: 6, def: "a person in a group or club", ko: "회원, 구성원", core: false, ex: "All of the members wear the same clothing." },
+  { w: "real",          u: 6, def: "actually happening; being what it looks like", ko: "진짜의, 실제의", core: false, ex: "He looks at the bill to see if it is real." },
+  { w: "sign",          u: 6, def: "a flat board or paper with a message on it", ko: "표지판, 간판", core: true,  ex: "Follow the sign to the international airport." },
+  { w: "step",          u: 6, def: "to move your foot up and put it down in a different spot", ko: "발을 내딛다, 밟다", core: false, ex: "Sarah stepped on the stones to cross the river." },
+  { w: "treat",         u: 6, def: "something nice that you do not eat or do often", ko: "특별한 간식, 대접", core: false, ex: "They enjoy a treat after school." },
+
+  // Unit 7 Part A (601~610)
+  { w: "afraid",        u: 7, def: "feeling fear; scared", ko: "두려워하는, 무서워하는", core: true,  ex: "Marta is afraid of bats." },
+  { w: "fair",          u: 7, def: "good for everyone; equal", ko: "공정한, 공평한", core: false, ex: "They made a fair exchange." },
+  { w: "focus",         u: 7, def: "to put all of your thoughts on one thing", ko: "집중하다", core: true,  ex: "He focuses on the yellow spot in the center." },
+  { w: "foreign",       u: 7, def: "from a different country or another culture", ko: "외국의", core: true,  ex: "Kate went on a journey to a foreign country in Africa." },
+  { w: "habit",         u: 7, def: "something you do often, usually without thinking about it", ko: "습관", core: true,  ex: "Drinking soda is a terrible habit." },
+  { w: "invent",        u: 7, def: "to make or think of something different for the first time", ko: "발명하다", core: true,  ex: "Nathan invented a robot that can solve puzzles." },
+  { w: "language",      u: 7, def: "the words and symbols used by people of one country or area", ko: "언어", core: true,  ex: "I cannot read the sign. It is in a foreign language." },
+  { w: "nation",        u: 7, def: "a country", ko: "국가, 나라", core: true,  ex: "Switzerland is a small nation." },
+  { w: "still",         u: 7, def: "not moving; staying in one position", ko: "가만히 있는, 움직이지 않는", core: false, ex: "The woman is very still." },
+  { w: "wise",          u: 7, def: "knowing the right things to do; very smart", ko: "현명한, 지혜로운", core: false, ex: "My grandfather gives good advice because he is wise." },
+
+  // Unit 7 Part B (611~620)
+  { w: "audience",      u: 7, def: "a group of people watching an event or show", ko: "관객, 청중", core: true,  ex: "The audience waits for the movie to begin." },
+  { w: "college",       u: 7, def: "a school where students study after high school", ko: "대학교", core: true,  ex: "Susan attends a college with many international students." },
+  { w: "comfortable",   u: 7, def: "feeling relaxed", ko: "편안한", core: true,  ex: "She is comfortable on her new sofa." },
+  { w: "honest",        u: 7, def: "good and saying things that are true", ko: "정직한", core: true,  ex: "Nick is very honest. He returned the money he found." },
+  { w: "imagine",       u: 7, def: "to think of things that are not real or have not seen", ko: "상상하다", core: true,  ex: "The little girl imagines she is a big person in a small world." },
+  { w: "level",         u: 7, def: "an amount or degree of something", ko: "수준, 높이, 정도", core: false, ex: "They watched as the water level continued to go up." },
+  { w: "sentence",      u: 7, def: "a set of words that make a statement or question", ko: "문장", core: true,  ex: "Mrs. Hays was upset with Tom, so she made him write sentences." },
+  { w: "stress",        u: 7, def: "worry caused by problems in your life", ko: "스트레스, 긴장", core: true,  ex: "She is under a lot of stress from her job." },
+  { w: "suddenly",      u: 7, def: "very quickly; without warning", ko: "갑자기", core: true,  ex: "Suddenly, a storm blew sand across the road." },
+  { w: "topic",         u: 7, def: "a subject people talk or write about", ko: "주제", core: false, ex: "The teacher wrote the topic on the board." }
 ];
 
-// 항공사 서비스 업그레이드
-const SERVICES = [
+// 리딩 지문 & 교재 문장 빈칸 문제 (Unit 5 p.31~35, Unit 6 p.37~41, Unit 7 p.43~45)
+const CLOZE_BANK = [
+  // Unit 5 Exercise (p.31)
   {
-    key: "meal", name: "기내식 업그레이드", icon: "🍱",
-    levels: ["땅콩 스낵", "샌드위치 세트", "특선 비빔밥", "비즈니스 스테이크", "미슐랭 퍼스트 코스"],
-    costs: [0, 200, 600, 1800, 4500],
-    effect: (lv) => `정답 1개당 기내식 팁 +$${(lv - 1) * 15}`
+    tag: "Unit 5 Exercise · p.31",
+    passage: null,
+    sentence: "Our food arrived fifteen minutes after we ______ it.",
+    answer: "ordered",
+    choices: ["ordered", "saved", "solved", "decided"]
   },
   {
-    key: "seat", name: "객실 좌석 등급", icon: "💺",
-    levels: ["이코노미석", "넓은 이코노미", "비즈니스석", "퍼스트 클래스", "프라이빗 스위트"],
-    costs: [0, 250, 750, 2200, 5500],
-    effect: (lv) => `콤보 보너스 수익 +${(lv - 1) * 25}%`
+    tag: "Unit 5 Exercise · p.31",
+    passage: null,
+    sentence: "I love the ______ in this city. It is so clean and modern.",
+    answer: "culture",
+    choices: ["culture", "secret", "airport", "fact"]
   },
   {
-    key: "crew", name: "정비팀 & 승무원", icon: "🛡️",
-    levels: ["신입 정비팀", "숙련 정비팀", "베테랑 승무원", "AI 관제 시스템", "세계 1위 항공사"],
-    costs: [0, 300, 900, 2500, 6000],
-    effect: (lv) => `비행마다 오답 방어 실드 ${lv - 1}회 제공`
-  }
-];
-
-// 취항 노선
-const ROUTES = [
-  { id: "cju", from: "김포(GMP)", to: "제주(CJU)", count: 5, minLv: 1, bonus: 60, xp: 40 },
-  { id: "nrt", from: "인천(ICN)", to: "도쿄(NRT)", count: 6, minLv: 2, bonus: 110, xp: 60 },
-  { id: "bkk", from: "인천(ICN)", to: "방콕(BKK)", count: 7, minLv: 4, bonus: 180, xp: 85 },
-  { id: "syd", from: "인천(ICN)", to: "시드니(SYD)", count: 8, minLv: 6, bonus: 280, xp: 115 },
-  { id: "cdg", from: "인천(ICN)", to: "파리(CDG)", count: 10, minLv: 8, bonus: 450, xp: 150 },
-  { id: "jfk", from: "인천(ICN)", to: "뉴욕(JFK)", count: 12, minLv: 10, bonus: 700, xp: 200 }
-];
-
-// 상태 관리
-const DEFAULT_STATE = {
-  airlineName: "SKY VOCA 항공",
-  money: 100,
-  level: 1,
-  xp: 0,
-  ownedPlanes: ["c172"],
-  equippedPlane: "c172",
-  services: { meal: 1, seat: 1, crew: 1 },
-  wrongWords: [],     // 틀린 단어 목록
-  masteredWords: [],  // 맞춘 단어 목록
-  totalFlights: 0,
-  autoSpeak: true,
-  soundOn: true
-};
-
-let state = loadState();
-let currentTab = "flight";
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem("sky_voca_save_v1");
-    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-    return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
-  } catch (e) {
-    return JSON.parse(JSON.stringify(DEFAULT_STATE));
-  }
-}
-function saveState() {
-  try { localStorage.setItem("sky_voca_save_v1", JSON.stringify(state)); } catch (e) {}
-}
-
-function xpNeeded(lv) { return 80 + (lv - 1) * 45; }
-function getPlane(id) { return PLANES.find(p => p.id === id) || PLANES[0]; }
-
-// Web Audio 효과음 (외부 파일 불필요)
-let audioCtx = null;
-function playTone(type) {
-  if (!state.soundOn) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain); gain.connect(audioCtx.destination);
-
-    if (type === "ok") {
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.setValueAtTime(659.25, now + 0.08);
-      osc.frequency.setValueAtTime(783.99, now + 0.16);
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-      osc.start(now); osc.stop(now + 0.32);
-    } else if (type === "wrong") {
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(200, now);
-      osc.frequency.linearRampToValueAtTime(130, now + 0.22);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-      osc.start(now); osc.stop(now + 0.25);
-    } else if (type === "buy" || type === "win") {
-      osc.type = "sine";
-      [523, 659, 784, 1046].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.08));
-      gain.gain.setValueAtTime(0.2, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-      osc.start(now); osc.stop(now + 0.45);
-    }
-  } catch (e) {}
-}
-
-// 영어 발음 TTS
-function speakWord(text) {
-  try {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    u.rate = 0.88;
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
-}
-
-function renameAirline() {
-  const name = prompt("나만의 항공사 이름을 입력하세요!", state.airlineName);
-  if (name && name.trim()) {
-    state.airlineName = name.trim().slice(0, 14);
-    saveState();
-    renderHeader();
-  }
-}
-
-function renderHeader() {
-  document.getElementById("airlineName").textContent = state.airlineName;
-  document.getElementById("moneyText").textContent = state.money.toLocaleString();
-  document.getElementById("lvText").textContent = `LV.${state.level}`;
-  const need = xpNeeded(state.level);
-  const pct = Math.min(100, Math.round((state.xp / need) * 100));
-  document.getElementById("xpFill").style.width = pct + "%";
-  document.getElementById("xpText").textContent = `${state.xp}/${need}`;
-}
-
-function switchTab(tab, el) {
-  currentTab = tab;
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-  if (el) el.classList.add("active");
-  renderMain();
-}
-
-function renderMain() {
-  renderHeader();
-  const box = document.getElementById("mainView");
-  if (currentTab === "flight") renderFlightTab(box);
-  else if (currentTab === "hangar") renderHangarTab(box);
-  else if (currentTab === "service") renderServiceTab(box);
-  else if (currentTab === "words") renderWordsTab(box);
-}
-
-// 탭 1: 운항
-function renderFlightTab(box) {
-  const p = getPlane(state.equippedPlane);
-  const mealLv = state.services.meal;
-  const seatLv = state.services.seat;
-  const crewLv = state.services.crew;
-
-  let html = `
-    <div class="section-title">
-      <span>현재 운항 기종</span>
-      <span style="color:var(--muted); font-size:12px;">총 비행 ${state.totalFlights}회</span>
-    </div>
-    <div class="card active-plane-card">
-      <div class="plane-emblem">${p.icon.replace("Prop ", "")}</div>
-      <div class="plane-meta">
-        <h3>${p.name}</h3>
-        <p>${p.desc}</p>
-        <div class="stat-tags">
-          <span class="tag">수익 x${p.mult}</span>
-          <span class="tag blue">좌석 ${p.seats}석</span>
-          <span class="tag green">실드 ${crewLv - 1}회</span>
-        </div>
-      </div>
-    </div>
-  `;
-
-  // 오답 정비고
-  const validWrong = state.wrongWords.filter(w => WORD_BANK.some(x => x.w === w));
-  if (validWrong.length > 0) {
-    html += `
-      <div class="section-title" style="color:var(--red);">🔧 오답 정비고 (긴급 점검!)</div>
-      <div class="route-item repair" onclick="startRepairFlight()">
-        <div>
-          <div class="route-code">틀린 단어 정비 비행 (${validWrong.length}개)</div>
-          <div class="route-sub">정비 완료 시 보너스 코인 +150 지급!</div>
-        </div>
-        <button class="fly-btn">정비 출격</button>
-      </div>
-    `;
-  }
-
-  html += `<div class="section-title">🌍 취항 노선 선택</div>`;
-  ROUTES.forEach(r => {
-    const locked = state.level < r.minLv;
-    html += `
-      <div class="route-item ${locked ? 'locked' : ''}" onclick="${locked ? '' : `startRouteFlight('${r.id}')`}">
-        <div>
-          <div class="route-code">${r.from} ✈ ${r.to}</div>
-          <div class="route-sub">
-            ${locked ? `🔒 항공사 LV.${r.minLv} 해금` : `단어 ${r.count}개 · 착륙 보너스 +$${r.bonus} · EXP +${r.xp}`}
-          </div>
-        </div>
-        <button class="fly-btn">${locked ? `LV.${r.minLv}` : '이륙!'}</button>
-      </div>
-    `;
-  });
-
-  box.innerHTML = html;
-}
-
-// 탭 2: 격납고 (비행기 구매/장착)
-function renderHangarTab(box) {
-  let html = `
-    <div class="section-title">
-      <span>✈️ 비행기 컬렉션</span>
-      <span>${state.ownedPlanes.length} / ${PLANES.length} 보유</span>
-    </div>
-  `;
-  PLANES.forEach(p => {
-    const owned = state.ownedPlanes.includes(p.id);
-    const equipped = state.equippedPlane === p.id;
-    let btnHtml = "";
-    if (equipped) {
-      btnHtml = `<button class="btn btn-equipped">운항 중</button>`;
-    } else if (owned) {
-      btnHtml = `<button class="btn btn-equip" onclick="equipPlane('${p.id}')">탑승하기</button>`;
-    } else {
-      const canBuy = state.money >= p.cost;
-      btnHtml = `<button class="btn ${canBuy ? 'btn-buy' : 'btn-disabled'}" onclick="buyPlane('${p.id}')">💰 ${p.cost.toLocaleString()}</button>`;
-    }
-
-    html += `
-      <div class="shop-item ${equipped ? 'equipped' : ''}">
-        <div class="shop-left">
-          <div class="shop-icon">${p.icon.replace("Prop ", "")}</div>
-          <div>
-            <div class="shop-title">${p.name}</div>
-            <div class="shop-desc">${p.desc}<br>
-              <strong style="color:var(--gold)">수익 x${p.mult}</strong> · ${p.seats}석
-            </div>
-          </div>
-        </div>
-        ${btnHtml}
-      </div>
-    `;
-  });
-  box.innerHTML = html;
-}
-
-function buyPlane(id) {
-  const p = getPlane(id);
-  if (state.ownedPlanes.includes(id) || state.money < p.cost) return;
-  state.money -= p.cost;
-  state.ownedPlanes.push(id);
-  state.equippedPlane = id;
-  playTone("buy");
-  saveState();
-  renderMain();
-}
-
-function equipPlane(id) {
-  if (!state.ownedPlanes.includes(id)) return;
-  state.equippedPlane = id;
-  playTone("ok");
-  saveState();
-  renderMain();
-}
-
-// 탭 3: 서비스 업그레이드
-function renderServiceTab(box) {
-  let html = `<div class="section-title">🛎️ 항공사 서비스 업그레이드</div>`;
-  SERVICES.forEach(s => {
-    const lv = state.services[s.key];
-    const isMax = lv >= s.levels.length;
-    const nextCost = isMax ? 0 : s.costs[lv];
-    const canBuy = !isMax && state.money >= nextCost;
-
-    html += `
-      <div class="shop-item">
-        <div class="shop-left">
-          <div class="shop-icon">${s.icon}</div>
-          <div>
-            <div class="shop-title">${s.name} <span style="color:var(--accent); font-size:12px;">LV.${lv}</span></div>
-            <div class="shop-desc">
-              현재: <strong style="color:#fff">${s.levels[lv - 1]}</strong><br>
-              ${s.effect(lv)}
-              ${!isMax ? `<br><span style="color:var(--green)">다음: ${s.levels[lv]}</span>` : `<br><span style="color:var(--gold)">★ 최고 등급 달성!</span>`}
-            </div>
-          </div>
-        </div>
-        ${isMax
-          ? `<button class="btn btn-equipped">MAX</button>`
-          : `<button class="btn ${canBuy ? 'btn-buy' : 'btn-disabled'}" onclick="upgradeService('${s.key}')">💰 ${nextCost.toLocaleString()}</button>`
-        }
-      </div>
-    `;
-  });
-  box.innerHTML = html;
-}
-
-function upgradeService(key) {
-  const s = SERVICES.find(x => x.key === key);
-  const lv = state.services[key];
-  if (lv >= s.levels.length) return;
-  const cost = s.costs[lv];
-  if (state.money < cost) return;
-  state.money -= cost;
-  state.services[key] = lv + 1;
-  playTone("buy");
-  saveState();
-  renderMain();
-}
-
-// 탭 4: 단어장 & 설정
-function renderWordsTab(box) {
-  const masteredCount = WORD_BANK.filter(x => state.masteredWords.includes(x.w)).length;
-  let html = `
-    <div class="card">
-      <div class="toggle-row">
-        <strong>🔊 단어 자동 발음 듣기</strong>
-        <button class="btn ${state.autoSpeak ? 'btn-equipped' : 'btn-disabled'}" onclick="toggleSetting('autoSpeak')">
-          ${state.autoSpeak ? 'ON' : 'OFF'}
-        </button>
-      </div>
-      <div class="toggle-row" style="margin-bottom:0;">
-        <strong>🎵 게임 효과음</strong>
-        <button class="btn ${state.soundOn ? 'btn-equipped' : 'btn-disabled'}" onclick="toggleSetting('soundOn')">
-          ${state.soundOn ? 'ON' : 'OFF'}
-        </button>
-      </div>
-    </div>
-    <div class="section-title">
-      <span>📖 전체 단어장 (${WORD_BANK.length}개)</span>
-      <span style="color:var(--green)">암기 완료 ${masteredCount}개</span>
-    </div>
-    <div class="card" style="padding:4px 12px;">
-  `;
-
-  WORD_BANK.forEach(item => {
-    const isWrong = state.wrongWords.includes(item.w);
-    const isMastered = state.masteredWords.includes(item.w);
-    const badge = isWrong
-      ? `<span class="w-status st-warn">정비필요</span>`
-      : isMastered
-        ? `<span class="w-status st-ok">암기완료</span>`
-        : `<span class="w-status st-new">미출제</span>`;
-
-    html += `
-      <div class="word-row">
-        <div>
-          <div class="w-en">${item.w} ${badge}</div>
-          <div class="w-ko">${item.m}</div>
-        </div>
-        <button class="spk-mini" onclick="speakWord('${item.w.replace(/'/g, "\\'")}')">🔊</button>
-      </div>
-    `;
-  });
-  html += `</div>`;
-  box.innerHTML = html;
-}
-
-function toggleSetting(key) {
-  state[key] = !state[key];
-  saveState();
-  renderMain();
-}
-
-// ================= 비행(퀴즈) 엔진 =================
-let flight = null;
-
-function shuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function startRouteFlight(routeId) {
-  const r = ROUTES.find(x => x.id === routeId);
-  // 안 외운 단어 + 틀린 단어 우선 출제
-  const priority = WORD_BANK.filter(x => state.wrongWords.includes(x.w) || !state.masteredWords.includes(x.w));
-  const others = WORD_BANK.filter(x => !priority.includes(x));
-  const pool = shuffle(priority).concat(shuffle(others));
-  const questions = pool.slice(0, Math.min(r.count, WORD_BANK.length));
-
-  beginFlight({
-    isRepair: false,
-    title: `${r.from} ✈ ${r.to}`,
-    questions,
-    routeBonus: r.bonus,
-    routeXp: r.xp
-  });
-}
-
-function startRepairFlight() {
-  const repairPool = WORD_BANK.filter(x => state.wrongWords.includes(x.w));
-  if (repairPool.length === 0) return;
-  const questions = shuffle(repairPool).slice(0, 8);
-  beginFlight({
-    isRepair: true,
-    title: `🔧 오답 정비 비행`,
-    questions,
-    routeBonus: 150,
-    routeXp: 70
-  });
-}
-
-function beginFlight(config) {
-  const plane = getPlane(state.equippedPlane);
-  flight = {
-    ...config,
-    plane,
-    idx: 0,
-    correct: 0,
-    combo: 0,
-    maxCombo: 0,
-    shield: state.services.crew - 1,
-    ticketMoney: 0,
-    mealMoney: 0,
-    comboMoney: 0,
-    locked: false
-  };
-
-  document.getElementById("radarRoute").textContent = flight.title;
-  document.getElementById("radarPlane").textContent = flight.plane.name;
-  document.getElementById("flightOverlay").classList.add("show");
-  renderQuestion();
-}
-
-function renderQuestion() {
-  const q = flight.questions[flight.idx];
-  const total = flight.questions.length;
-
-  document.getElementById("hudShield").textContent = `🛡️ ${flight.shield}`;
-  document.getElementById("hudCombo").textContent = `🔥 ${flight.combo} COMBO`;
-  document.getElementById("quizStep").textContent = `단어 ${flight.idx + 1} / ${total}`;
-  document.getElementById("quizWord").textContent = q.w;
-  document.getElementById("feedbackBar").textContent = "";
-
-  const pct = Math.round((flight.idx / total) * 100);
-  document.getElementById("trackFill").style.width = pct + "%";
-  document.getElementById("trackPlane").style.left = pct + "%";
-
-  // 4지선다 보기 생성
-  const distractors = shuffle(WORD_BANK.filter(x => x.m !== q.m)).slice(0, 3);
-  const choices = shuffle([q, ...distractors]);
-
-  const optBox = document.getElementById("optionsBox");
-  optBox.innerHTML = "";
-  choices.forEach(c => {
-    const btn = document.createElement("button");
-    btn.className = "opt-btn";
-    btn.textContent = c.m;
-    btn.onclick = () => checkAnswer(c, btn, q);
-    optBox.appendChild(btn);
-  });
-
-  flight.locked = false;
-  if (state.autoSpeak) speakWord(q.w);
-}
-
-function speakCurrentWord() {
-  if (flight && flight.questions[flight.idx]) {
-    speakWord(flight.questions[flight.idx].w);
-  }
-}
-
-function checkAnswer(selected, btnEl, correctItem) {
-  if (flight.locked) return;
-  flight.locked = true;
-
-  const isCorrect = selected.m === correctItem.m;
-  const allBtns = document.querySelectorAll(".opt-btn");
-  const fb = document.getElementById("feedbackBar");
-
-  if (isCorrect) {
-    btnEl.classList.add("correct");
-    playTone("ok");
-    flight.correct++;
-    flight.combo++;
-    if (flight.combo > flight.maxCombo) flight.maxCombo = flight.combo;
-
-    // 수익 계산 (기종 배율 + 기내식 + 좌석 콤보)
-    const base = Math.round(25 * flight.plane.mult);
-    const mealTip = (state.services.meal - 1) * 15;
-    const seatMult = 1 + (state.services.seat - 1) * 0.25;
-    const comboBonus = flight.combo >= 2 ? Math.round(flight.combo * 8 * seatMult) : 0;
-    const gained = base + mealTip + comboBonus;
-
-    flight.ticketMoney += base;
-    flight.mealMoney += mealTip;
-    flight.comboMoney += comboBonus;
-
-    // 단어 상태 업데이트
-    if (!state.masteredWords.includes(correctItem.w)) state.masteredWords.push(correctItem.w);
-    state.wrongWords = state.wrongWords.filter(w => w !== correctItem.w);
-
-    // 보상 팝업
-    const pop = document.getElementById("floatReward");
-    pop.textContent = `+$${gained}`;
-    pop.classList.add("pop");
-    setTimeout(() => pop.classList.remove("pop"), 550);
-
-    fb.style.color = "var(--green)";
-    fb.textContent = flight.combo >= 3 ? `🔥 ${flight.combo} 콤보! 쾌속 순항 중!` : `✅ 정답! (+$${gained})`;
-  } else {
-    btnEl.classList.add("wrong");
-    allBtns.forEach(b => { if (b.textContent === correctItem.m) b.classList.add("correct"); });
-    playTone("wrong");
-
-    if (!state.wrongWords.includes(correctItem.w)) state.wrongWords.push(correctItem.w);
-
-    if (flight.shield > 0) {
-      flight.shield--;
-      fb.style.color = "var(--accent)";
-      fb.textContent = `🛡️ 정비팀 실드 발동! 콤보 유지 (정답: ${correctItem.m})`;
-    } else {
-      flight.combo = 0;
-      fb.style.color = "var(--red)";
-      fb.textContent = `❌ 정답은 "${correctItem.m}" (정비고에 등록됨)`;
-    }
-  }
-
-  saveState();
-
-  setTimeout(() => {
-    flight.idx++;
-    if (flight.idx < flight.questions.length) {
-      renderQuestion();
-    } else {
-      finishFlight();
-    }
-  }, isCorrect ? 650 : 1250);
-}
-
-function finishFlight() {
-  document.getElementById("trackFill").style.width = "100%";
-  document.getElementById("trackPlane").style.left = "100%";
-
-  const total = flight.questions.length;
-  const acc = Math.round((flight.correct / total) * 100);
-  const routeClearBonus = acc >= 60 ? Math.round(flight.routeBonus * flight.plane.mult) : 0;
-  const totalEarned = flight.ticketMoney + flight.mealMoney + flight.comboMoney + routeClearBonus;
-  const gainedXp = Math.round(flight.routeXp * (acc / 100)) + 15;
-
-  state.money += totalEarned;
-  state.xp += gainedXp;
-  state.totalFlights++;
-
-  let leveledUp = false;
-  while (state.xp >= xpNeeded(state.level)) {
-    state.xp -= xpNeeded(state.level);
-    state.level++;
-    leveledUp = true;
-  }
-
-  saveState();
-  playTone("win");
-
-  document.getElementById("resTitle").textContent = leveledUp ? `🎉 항공사 LV.${state.level} 승급!` : (acc === 100 ? "🏆 퍼펙트 착륙!" : "🛬 착륙 완료!");
-  document.getElementById("resSub").textContent = `정확도 ${acc}% (${flight.correct}/${total}) · 최대 ${flight.maxCombo} 콤보 · EXP +${gainedXp}`;
-  document.getElementById("resReceipt").innerHTML = `
-    <div class="receipt-row"><span>항공권 수익 (${flight.plane.name})</span><span>+$${flight.ticketMoney.toLocaleString()}</span></div>
-    <div class="receipt-row"><span>기내식 보너스</span><span>+$${flight.mealMoney.toLocaleString()}</span></div>
-    <div class="receipt-row"><span>좌석 콤보 보너스</span><span>+$${flight.comboMoney.toLocaleString()}</span></div>
-    <div class="receipt-row"><span>노선 완주 보너스</span><span>+$${routeClearBonus.toLocaleString()}</span></div>
-    <div class="receipt-row"><span>총 정산 수익</span><span>💰 $${totalEarned.toLocaleString()}</span></div>
-  `;
-
-  document.getElementById("resultModal").classList.add("show");
-}
-
-function closeResult() {
-  document.getElementById("resultModal").classList.remove("show");
-  document.getElementById("flightOverlay").classList.remove("show");
-  flight = null;
-  renderMain();
-}
-
-function abortFlight() {
-  if (confirm("비행을 중단하고 공항으로 회항할까요?")) {
-    document.getElementById("flightOverlay").classList.remove("show");
-    flight = null;
-    renderMain();
-  }
-}
-
-// 초기 실행
-renderMain();
-</script>
-</body>
-</html>
+    tag: "Unit 5 Exercise · p.31",
+    passage: null,
+    sentence: "Most children like to play in the ______ at the beach.",
+    answer: "sand",
+    choices: ["sand", "airplane", "case", "stage"]
+  },
+  {
+    tag: "Unit 5 Exercise · p.31",
+    passage: null,
+    sentence: "They are going to ______ early in the morning for the airport.",
+    answer: "leave",
+    choices: ["leave", "decide", "happen", "succeed"]
+  },
+  // Unit 5 Exercise & Reading & Writing (p.33~35)
+  {
+    tag: "Unit 5 Exercise · p.33",
+    passage: null,
+    sentence: "Our school was built over a(n) ______ ago.",
+    answer: "century",
+    choices: ["century", "journey", "custom", "island"]
+  },
+  {
+    tag: "Unit 5 Exercise · p.33",
+    passage: null,
+    sentence: "In the fall, wind ______, and trees lose all their leaves.",
+    answer: "blows",
+    choices: ["blows", "returns", "experiences", "allows"]
+  },
+  {
+    tag: "Unit 5 Exercise · p.33",
+    passage: null,
+    sentence: "It is a(n) ______ in some places to sit on the floor to eat.",
+    answer: "custom",
+    choices: ["custom", "bill", "meal", "airport"]
+  },
+  {
+    tag: "Unit 5 Reading · Jan's Journey",
+    passage: "Jan is going to Australia. Her mom will take her to the ( ____ ) airport. It is very big and modern. It will be her first time on an airplane.",
+    sentence: "Her mom will take her to the ______ airport.",
+    answer: "international",
+    choices: ["international", "century", "custom", "island"]
+  },
+  {
+    tag: "Unit 5 Reading · Jan's Journey",
+    passage: "Jan is going to ( ____ ) a new culture. She will stay with a nice family. She will learn Australia's customs and eat special meals.",
+    sentence: "Jan is going to ______ a new culture.",
+    answer: "experience",
+    choices: ["experience", "return", "blow", "bill"]
+  },
+  {
+    tag: "Unit 5 Reading · Jan's Journey",
+    passage: "Australia is a big ( ____ ). It has beautiful beaches with white sand. Jan wants to see all of them!",
+    sentence: "Australia is a big ______.",
+    answer: "island",
+    choices: ["island", "journey", "meal", "century"]
+  },
+  {
+    tag: "Unit 5 Reading · Jan's Journey",
+    passage: "Jan is going to have an amazing ( ____ ). She may decide not to return home!",
+    sentence: "Jan is going to have an amazing ______.",
+    answer: "journey",
+    choices: ["journey", "custom", "bill", "island"]
+  },
+  {
+    tag: "Unit 5 Writing Summary · p.35",
+    passage: "Jan is going on a journey to Australia. She is going to ride in an airplane for the first time. She is going to experience new ( ____ ) and eat special meals.",
+    sentence: "She is going to experience new ______ and eat special meals.",
+    answer: "customs",
+    choices: ["customs", "bills", "islands", "centuries"]
+  },
+
+  // Unit 6 Exercise & Reading & Writing (p.37~41)
+  {
+    tag: "Unit 6 Exercise · p.37",
+    passage: null,
+    sentence: "The teacher will ______ the lessons for the exam.",
+    answer: "review",
+    choices: ["review", "camp", "kick", "allow"]
+  },
+  {
+    tag: "Unit 6 Exercise · p.37",
+    passage: null,
+    sentence: "There is a strange ______ on the door. I do not know what it means.",
+    answer: "symbol",
+    choices: ["symbol", "treat", "bat", "member"]
+  },
+  {
+    tag: "Unit 6 Exercise · p.39",
+    passage: null,
+    sentence: "Do not ______ on the flowers. Mom will be upset.",
+    answer: "step",
+    choices: ["step", "allow", "reach", "collect"]
+  },
+  {
+    tag: "Unit 6 Exercise · p.39",
+    passage: null,
+    sentence: "I am going to get a(n) ______ dog, not a toy dog, next week.",
+    answer: "real",
+    choices: ["real", "simple", "foreign", "wise"]
+  },
+  {
+    tag: "Unit 6 Reading · Rules at the Park",
+    passage: "Summer is a great time to visit a public park. You can go there to play soccer, ( ____ ), or relax. You can even camp in some parks.",
+    sentence: "You can go there to play soccer, ______, or relax.",
+    answer: "exercise",
+    choices: ["exercise", "force", "review", "form"]
+  },
+  {
+    tag: "Unit 6 Reading · Rules at the Park",
+    passage: "If you go to a park, please read the rules. They can be found on a ( ____ ) in the park. Please review the rules with all the members in your group.",
+    sentence: "They can be found on a ______ in the park.",
+    answer: "sign",
+    choices: ["sign", "treat", "bat", "symbol"]
+  },
+  {
+    tag: "Unit 6 Reading · Rules at the Park",
+    passage: "If you eat a ( ____ ), throw away your trash. Second, the plants in the park are real. Please do not step on them.",
+    sentence: "If you eat a ______, throw away your trash.",
+    answer: "treat",
+    choices: ["treat", "member", "leaf", "soccer"]
+  },
+  {
+    tag: "Unit 6 Reading · Rules at the Park",
+    passage: "Third, you are only ( ____ ) to collect leaves from the ground. Do not reach up and pull them off the trees.",
+    sentence: "Third, you are only ______ to collect leaves from the ground.",
+    answer: "allowed",
+    choices: ["allowed", "forced", "kicked", "formed"]
+  },
+  {
+    tag: "Unit 6 Reading · Rules at the Park",
+    passage: "Do not ( ____ ) up and pull them off the trees. Finally, if you do not do what the rules say, you will be forced to leave.",
+    sentence: "Do not ______ up and pull them off the trees.",
+    answer: "reach",
+    choices: ["reach", "step", "camp", "review"]
+  },
+  {
+    tag: "Unit 6 Writing · p.41",
+    passage: null,
+    sentence: "All the ______ of each group should review the rules.",
+    answer: "members",
+    choices: ["members", "signs", "leaves", "treats"]
+  },
+
+  // Unit 7 Exercise (p.43, p.45)
+  {
+    tag: "Unit 7 Exercise · p.43",
+    passage: null,
+    sentence: "He set a(n) ______ price on the socks, so he was able to sell them quickly.",
+    answer: "fair",
+    choices: ["fair", "afraid", "still", "honest"]
+  },
+  {
+    tag: "Unit 7 Exercise · p.43",
+    passage: null,
+    sentence: "Brandon can speak five ______. He can talk to people all over the world.",
+    answer: "languages",
+    choices: ["languages", "symbols", "habits", "nations"]
+  },
+  {
+    tag: "Unit 7 Exercise · p.43",
+    passage: null,
+    sentence: "The soccer player ______ on the ball before he kicks it toward the goal.",
+    answer: "focuses",
+    choices: ["focuses", "reaches", "invents", "forces"]
+  },
+  {
+    tag: "Unit 7 Exercise · p.43",
+    passage: null,
+    sentence: "Many parents try to teach their children good ______.",
+    answer: "habits",
+    choices: ["habits", "languages", "audiences", "topics"]
+  },
+  {
+    tag: "Unit
