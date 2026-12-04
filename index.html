@@ -666,4 +666,1536 @@ const CROSSWORDS = [
     words: [
       { num: 1, dir: "D", r: 0, c: 0, ans: "AUDIENCE", clue: "Down 1. The ______ cheered when the singer stepped onto the stage." },
       { num: 2, dir: "D", r: 1, c: 5, ans: "SENTENCE", clue: "Down 2. something a person speaks or writes" },
-      { num: 3, dir: "A", r: 3, c: 0, ans: "IMAGINE",  clue: "Across 3. to think of something you have not seen"
+      { num: 3, dir: "A", r: 3, c: 0, ans: "IMAGINE",  clue: "Across 3. to think of something you have not seen" },
+      { num: 4, dir: "D", r: 3, c: 3, ans: "HABIT",    clue: "Down 4. Exercise is a good ______." },
+      { num: 5, dir: "D", r: 5, c: 1, ans: "HONEST",   clue: "Down 5. saying or doing what is right or true" },
+      { num: 6, dir: "A", r: 6, c: 0, ans: "COLLEGE",  clue: "Across 6. middle school, high school, ______" },
+      { num: 7, dir: "A", r: 7, c: 2, ans: "STRESS",   clue: "Across 7. I experience a lot of ______ before taking exams." }
+    ]
+  }
+];
+
+const PLANES = [
+  { id: "c172", name: "세스나 172", icon: "🛩️", seats: 4, mult: 1.0, cost: 0, desc: "첫 시작을 함께하는 경비행기" },
+  { id: "atr72", name: "ATR-72", icon: "✈️", seats: 70, mult: 1.3, cost: 350, desc: "단거리 섬 노선에 강한 프로펠러기" },
+  { id: "a320", name: "에어버스 A320neo", icon: "🛫", seats: 180, mult: 1.7, cost: 900, desc: "연비 최고! 인기 만점 중거리 여객기" },
+  { id: "b737", name: "보잉 737 MAX", icon: "✈️", seats: 200, mult: 2.2, cost: 1700, desc: "전 세계 하늘을 누비는 베스트셀러" },
+  { id: "b787", name: "보잉 787 드림라이너", icon: "🌟", seats: 300, mult: 3.0, cost: 3200, desc: "큰 창문과 조용한 객실의 장거리 기종" },
+  { id: "a350", name: "에어버스 A350", icon: "🦅", seats: 350, mult: 4.0, cost: 5800, desc: "최첨단 장거리 여객기" },
+  { id: "b747", name: "보잉 747-8i 점보", icon: "👑", seats: 460, mult: 5.5, cost: 9500, desc: "2층 객실을 가진 하늘의 여왕" },
+  { id: "a380", name: "에어버스 A380", icon: "🏰", seats: 550, mult: 7.5, cost: 16000, desc: "세계 최대 규모! 하늘 위의 호텔" },
+  { id: "concorde", name: "콩코드 초음속기", icon: "🚀", seats: 100, mult: 10.0, cost: 26000, desc: "마하 2.0으로 날아가는 전설의 기종!" }
+];
+
+const SERVICES = [
+  {
+    key: "meal", name: "기내식 업그레이드", icon: "🍱",
+    levels: ["땅콩 스낵", "샌드위치 세트", "특선 비빔밥", "비즈니스 스테이크", "미슐랭 퍼스트 코스"],
+    costs: [0, 250, 700, 2000, 4800],
+    effect: (lv) => `정답 1개당 기내식 팁 +$${(lv - 1) * 15}`
+  },
+  {
+    key: "seat", name: "객실 좌석 등급", icon: "💺",
+    levels: ["이코노미석", "넓은 이코노미", "비즈니스석", "퍼스트 클래스", "프라이빗 스위트"],
+    costs: [0, 300, 850, 2400, 5800],
+    effect: (lv) => `콤보 보너스 수익 +${(lv - 1) * 25}%`
+  },
+  {
+    key: "crew", name: "정비팀 & 승무원", icon: "🛡️",
+    levels: ["신입 정비팀", "숙련 정비팀", "베테랑 승무원", "AI 관제 시스템", "세계 1위 항공사"],
+    costs: [0, 350, 1000, 2800, 6500],
+    effect: (lv) => `비행마다 오답 방어 실드 ${lv - 1}회 제공`
+  }
+];
+
+const INITIAL_BLACKBOX = {
+  experience: 0,
+  international: 0,
+  journey: 0,
+  actually: 0,
+  exercise: 0,
+  foreign: 0,
+  language: 0,
+  audience: 0,
+  comfortable: 0
+};
+
+const DEFAULT_STATE = {
+  airlineName: "SKY VOCA 항공",
+  money: 150,
+  level: 1,
+  xp: 0,
+  ownedPlanes: ["c172"],
+  equippedPlane: "c172",
+  services: { meal: 1, seat: 1, crew: 1 },
+  blackbox: { ...INITIAL_BLACKBOX },
+  masteredWords: [],
+  solvedCrosswords: [],
+  excludedWords: [],     // 사용자가 제외한 단어 목록
+  selectedPage: "u6_p36",// 기본 선택 페이지
+  totalFlights: 0
+};
+
+let state = loadState();
+let currentTab = "flight";
+let wordFilter = "all";
+let excludeDrawerOpen = false;
+
+function loadState() {
+  try {
+    const rawV4 = localStorage.getItem("sky_voca_save_v4");
+    if (rawV4) {
+      const parsed = JSON.parse(rawV4);
+      return {
+        ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+        ...parsed,
+        blackbox: parsed.blackbox || { ...INITIAL_BLACKBOX },
+        excludedWords: parsed.excludedWords || []
+      };
+    }
+    const rawV3 = localStorage.getItem("sky_voca_save_v3");
+    if (rawV3) {
+      const p3 = JSON.parse(rawV3);
+      return {
+        ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+        ...p3,
+        blackbox: p3.blackbox || { ...INITIAL_BLACKBOX },
+        excludedWords: []
+      };
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+function saveState() {
+  try { localStorage.setItem("sky_voca_save_v4", JSON.stringify(state)); } catch (e) {}
+}
+
+// 현재 선택된 페이지의 전체 단어 & 활성(제외되지 않은) 단어 가져오기
+function getPageWords(pid = state.selectedPage) {
+  if (pid === "all") return WORD_BANK;
+  return WORD_BANK.filter(x => x.pid === pid);
+}
+function getActiveWords(pid = state.selectedPage) {
+  return getPageWords(pid).filter(x => !state.excludedWords.includes(x.w));
+}
+function getPageMeta(pid = state.selectedPage) {
+  if (pid === "all") return { id: "all", u: 0, label: "전체 범위", sub: "60단어 전체" };
+  return PAGE_SETS.find(p => p.id === pid) || PAGE_SETS[0];
+}
+
+function xpNeeded(lv) { return 90 + (lv - 1) * 50; }
+function getPlane(id) { return PLANES.find(p => p.id === id) || PLANES[0]; }
+
+// Web Audio 효과음
+let audioCtx = null;
+function playTone(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if (type === "ok") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(783.99, now + 0.16);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+      osc.start(now); osc.stop(now + 0.31);
+    } else if (type === "wrong") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(195, now);
+      osc.frequency.linearRampToValueAtTime(130, now + 0.22);
+      gain.gain.setValueAtTime(0.13, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === "buy" || type === "win") {
+      osc.type = "sine";
+      [523, 659, 784, 1046].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.08));
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.start(now); osc.stop(now + 0.46);
+    }
+  } catch (e) {}
+}
+
+// 영어/한글 음성 합성
+function speakText(text, lang = "en-US", rate = 0.86) {
+  try {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = rate;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function speakWord(text) { speakText(text, "en-US", 0.88); }
+
+// 2번 연속 발음 불러주기 (시험관용)
+let callRepeatTimer = null;
+function callWordTwice(text, lang = "en-US") {
+  clearTimeout(callRepeatTimer);
+  speakText(text, lang, 0.78);
+  callRepeatTimer = setTimeout(() => {
+    speakText(text, lang, 0.78);
+  }, 1500);
+}
+
+function renameAirline() {
+  const name = prompt("나만의 항공사 이름을 입력하세요!", state.airlineName);
+  if (name && name.trim()) {
+    state.airlineName = name.trim().slice(0, 15);
+    saveState();
+    renderHeader();
+  }
+}
+
+function renderHeader() {
+  document.getElementById("airlineName").textContent = state.airlineName;
+  document.getElementById("moneyText").textContent = state.money.toLocaleString();
+  document.getElementById("lvText").textContent = `LV.${state.level}`;
+  const need = xpNeeded(state.level);
+  const pct = Math.min(100, Math.round((state.xp / need) * 100));
+  document.getElementById("xpFill").style.width = pct + "%";
+  document.getElementById("xpText").textContent = `${state.xp}/${need}`;
+}
+
+function switchTab(tab, el) {
+  currentTab = tab;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
+  renderMain();
+}
+
+function renderMain() {
+  renderHeader();
+  const box = document.getElementById("mainView");
+  if (currentTab === "flight") renderFlightTab(box);
+  else if (currentTab === "hangar") renderHangarTab(box);
+  else if (currentTab === "service") renderServiceTab(box);
+  else renderWordsTab(box);
+}
+
+// ================= 탭 1: 운항 & 오늘의 페이지 선택 =================
+function selectPage(pid) {
+  state.selectedPage = pid;
+  saveState();
+  renderMain();
+}
+
+function toggleExcludeWord(w) {
+  if (state.excludedWords.includes(w)) {
+    state.excludedWords = state.excludedWords.filter(x => x !== w);
+  } else {
+    state.excludedWords.push(w);
+  }
+  saveState();
+  renderMain();
+}
+
+function restorePageWords() {
+  const pageWords = getPageWords().map(x => x.w);
+  state.excludedWords = state.excludedWords.filter(w => !pageWords.includes(w));
+  saveState();
+  renderMain();
+}
+
+function keepOnlyBlackboxInPage() {
+  const pageWords = getPageWords();
+  const bbKeys = Object.keys(state.blackbox);
+  const targetInPage = pageWords.filter(x => bbKeys.includes(x.w));
+  if (targetInPage.length === 0) {
+    alert("이 페이지에는 현재 블랙박스(틀린) 단어가 없습니다!");
+    return;
+  }
+  pageWords.forEach(item => {
+    if (!bbKeys.includes(item.w) && !state.excludedWords.includes(item.w)) {
+      state.excludedWords.push(item.w);
+    }
+  });
+  saveState();
+  renderMain();
+}
+
+function renderFlightTab(box) {
+  const p = getPlane(state.equippedPlane);
+  const crewLv = state.services.crew;
+  const bbWords = Object.keys(state.blackbox);
+  const pageMeta = getPageMeta();
+  const pageAllWords = getPageWords();
+  const activeWords = getActiveWords();
+
+  let html = `
+    <div class="card active-plane-card" style="padding:11px 13px;">
+      <div class="plane-emblem">${p.icon}</div>
+      <div class="plane-meta">
+        <h3>${p.name} <span style="font-size:12px; color:var(--accent); font-weight:700;">· 총 비행 ${state.totalFlights}회</span></h3>
+        <div class="stat-tags">
+          <span class="tag">수익 x${p.mult}</span>
+          <span class="tag blue">좌석 ${p.seats}석</span>
+          <span class="tag green">실드 ${crewLv - 1}회</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>📅 오늘 외울 페이지 선택 (10단어씩)</span>
+      <span style="color:var(--gold);">${activeWords.length} / ${pageAllWords.length}단어 활성</span>
+    </div>
+    <div class="page-grid">
+      ${PAGE_SETS.map(ps => {
+        const isSel = state.selectedPage === ps.id;
+        const pActive = getActiveWords(ps.id).length;
+        return `
+          <div class="page-btn ${isSel ? 'active' : ''}" onclick="selectPage('${ps.id}')">
+            <div>
+              <strong>${ps.label}</strong>
+              <span>${ps.sub}</span>
+            </div>
+            <span style="font-size:12px;">${pActive}/10</span>
+          </div>
+        `;
+      }).join("")}
+      <div class="page-btn page-all-btn ${state.selectedPage === 'all' ? 'active' : ''}" onclick="selectPage('all')">
+        <strong>전체 범위 (Unit 5~7)</strong>
+        <span>${getActiveWords('all').length} / 60단어</span>
+      </div>
+    </div>
+
+    <!-- 단어 포함/제외 드로어 -->
+    <div class="exclude-box">
+      <div class="exclude-head" onclick="excludeDrawerOpen = !excludeDrawerOpen; renderMain();">
+        <span>✂️ 제외할 단어 설정 (${pageMeta.label} · ${activeWords.length}개 선택됨)</span>
+        <span style="color:var(--accent);">${excludeDrawerOpen ? '접기 ▲' : '펼치기 ▼'}</span>
+      </div>
+      ${excludeDrawerOpen ? `
+        <div style="font-size:11px; color:var(--muted); margin-top:6px;">
+          터치하면 시험·학습에서 제외됩니다 (취소선 = 제외됨)
+        </div>
+        <div class="chip-wrap">
+          ${pageAllWords.map(item => {
+            const ex = state.excludedWords.includes(item.w);
+            return `<button class="w-chip ${ex ? 'excluded' : ''}" onclick="toggleExcludeWord('${item.w}')">${item.w}</button>`;
+          }).join("")}
+        </div>
+        <div class="mini-action-row">
+          <button class="xs-btn" onclick="restorePageWords()">전체 포함 (${pageAllWords.length}개)</button>
+          <button class="xs-btn" style="color:var(--red);" onclick="keepOnlyBlackboxInPage()">어려운(오답) 단어만 남기기</button>
+        </div>
+      ` : ""}
+    </div>
+
+    <!-- 부모님/할머니용 랜덤 음성 단어시험 -->
+    <div class="section-title" style="color:var(--green);">🎙️ 종이 시험용 자동 단어 불러주기</div>
+    <div class="mission-card exam" onclick="openExamSetup()">
+      <div>
+        <div class="m-title">랜덤 단어시험 불러주기 (${pageMeta.label})</div>
+        <div class="m-sub">부모님·할머니와 함께 볼 때 랜덤 순서로 음성 출제 · ${activeWords.length}단어</div>
+      </div>
+      <button class="fly-btn">시험 시작</button>
+    </div>
+  `;
+
+  if (bbWords.length > 0) {
+    html += `
+      <div class="section-title" style="color:var(--red);">🚨 철자 블랙박스 (스펠링 특별 정비)</div>
+      <div class="mission-card blackbox" onclick="startBlackboxMission()">
+        <div>
+          <div class="m-title">핵심·오답 철자 집중 정비 (${bbWords.length}단어)</div>
+          <div class="m-sub">3회 연속 스펠링을 정확히 입력해야 정비 완료! · 보너스 +$220</div>
+        </div>
+        <button class="fly-btn">정비 이륙</button>
+      </div>
+    `;
+  }
+
+  html += `
+    <div class="section-title">✈️ ${pageMeta.label} 학습 비행 노선</div>
+
+    <div class="mission-card" onclick="startEngEngMission()">
+      <div>
+        <div class="m-title">🛰️ 노선 1 · 영영 매칭 관제</div>
+        <div class="m-sub">선택된 ${activeWords.length}단어의 영영 풀이 ↔ 단어 양방향 매칭 (+$120)</div>
+      </div>
+      <button class="fly-btn">이륙</button>
+    </div>
+
+    <div class="mission-card" onclick="startClozeMission()">
+      <div>
+        <div class="m-title">📖 노선 2 · 리딩 & 문장 빈칸 끼우기</div>
+        <div class="m-sub">${pageMeta.u ? `Unit ${pageMeta.u}` : 'Unit 5~7'} 리딩 지문 및 예문 빈칸 완성 (+$150)</div>
+      </div>
+      <button class="fly-btn">이륙</button>
+    </div>
+
+    <div class="mission-card" onclick="startSpellingMission()">
+      <div>
+        <div class="m-title">⌨️ 노선 3 · 철자 관제탑</div>
+        <div class="m-sub">선택된 ${activeWords.length}단어의 발음·뜻을 듣고 스펠링 입력 (+$180)</div>
+      </div>
+      <button class="fly-btn">이륙</button>
+    </div>
+
+    <div class="section-title" style="color:var(--purple);">🧩 노선 4 · 교재 크로스워드 퍼즐 (+$300)</div>
+    <div class="cw-grid-btns">
+      ${CROSSWORDS.map((cw, i) => {
+        const done = state.solvedCrosswords.includes(cw.id);
+        return `
+          <div class="cw-unit-btn ${done ? 'done' : ''}" onclick="startCrossword(${i})">
+            <strong>Unit ${5 + i} ${done ? '✅' : ''}</strong>
+            <span>p.${i === 0 ? 33 : i === 1 ? 39 : 45} 퍼즐</span>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+
+  box.innerHTML = html;
+}
+
+// ================= 부모님·할머니용 랜덤 단어시험 불러주기 =================
+let examState = null;
+let examAutoTimer = null;
+
+function openExamSetup() {
+  const active = getActiveWords();
+  if (active.length === 0) {
+    alert("포함된 단어가 없습니다. '제외할 단어 설정'에서 단어를 포함시켜 주세요!");
+    return;
+  }
+  const meta = getPageMeta();
+  examState = {
+    phase: "setup",        // setup | calling | grading
+    pageLabel: meta.label,
+    callType: "enToKo",    // enToKo(영단어 불러주기) | koToEn(한글뜻 불러주기) | defToEn(영영풀이 불러주기)
+    autoSec: 0,            // 0 = 수동 넘김, 7 = 7초 자동, 10 = 10초 자동
+    queue: [],
+    idx: 0,
+    peekOpen: false,
+    results: {}            // { word: true(맞음) | false(틀림) }
+  };
+  document.getElementById("flightOverlay").classList.add("show");
+  renderExamView();
+}
+
+function closeExam() {
+  clearInterval(examAutoTimer);
+  clearTimeout(callRepeatTimer);
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  document.getElementById("flightOverlay").classList.remove("show");
+  examState = null;
+  renderMain();
+}
+
+function renderExamView() {
+  const wrap = document.getElementById("flightWrap");
+  if (examState.phase === "setup") renderExamSetup(wrap);
+  else if (examState.phase === "calling") renderExamCalling(wrap);
+  else renderExamGrading(wrap);
+}
+
+function renderExamSetup(wrap) {
+  const pageAll = getPageWords();
+  const active = getActiveWords();
+  const modes = [
+    { id: "enToKo", title: "🔊 영어 단어 불러주기 (가장 기본)", desc: "영단어를 2번 또박또박 불러줍니다. (스펠링·뜻 받아쓰기용)" },
+    { id: "koToEn", title: "🇰🇷 한글 뜻 불러주기", desc: "한글 뜻을 불러줍니다. (아이 혼자 영단어 스펠링 쓰기용)" },
+    { id: "defToEn", title: "📘 영영 풀이 불러주기", desc: "영어 정의를 불러줍니다. (심화 영영 시험용)" }
+  ];
+
+  wrap.innerHTML = `
+    <div class="flight-top">
+      <button class="abort-btn" onclick="closeExam()">← 닫기</button>
+      <span style="font-size:13px; font-weight:800; color:var(--green);">🎙️ 랜덤 단어시험 설정</span>
+    </div>
+
+    <div class="card">
+      <div style="font-size:15px; font-weight:900; color:#fff; margin-bottom:4px;">
+        시험 범위: ${examState.pageLabel} (총 ${active.length}단어)
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+        제외할 단어가 있다면 아래에서 터치해 빼주세요. (무조건 랜덤 순서 출제)
+      </div>
+      <div class="chip-wrap">
+        ${pageAll.map(item => {
+          const ex = state.excludedWords.includes(item.w);
+          return `<button class="w-chip ${ex ? 'excluded' : ''}" onclick="toggleExcludeInExam('${item.w}')">${item.w}</button>`;
+        }).join("")}
+      </div>
+      <div class="mini-action-row">
+        <button class="xs-btn" onclick="restoreInExam()">전체 포함</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px; font-weight:800; color:var(--accent); margin-bottom:6px;">1. 불러주는 방식 선택</div>
+      <div class="exam-mode-grid">
+        ${modes.map(m => `
+          <div class="exam-opt ${examState.callType === m.id ? 'active' : ''}" onclick="examState.callType='${m.id}'; renderExamView();">
+            <strong>${m.title}</strong>
+            <span>${m.desc}</span>
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="font-size:13px; font-weight:800; color:var(--accent); margin:12px 0 6px;">2. 넘김 방식</div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+        <button class="page-btn ${examState.autoSec===0?'active':''}" style="justify-content:center;" onclick="examState.autoSec=0; renderExamView();"><strong>버튼 수동</strong></button>
+        <button class="page-btn ${examState.autoSec===7?'active':''}" style="justify-content:center;" onclick="examState.autoSec=7; renderExamView();"><strong>7초 자동</strong></button>
+        <button class="page-btn ${examState.autoSec===10?'active':''}" style="justify-content:center;" onclick="examState.autoSec=10; renderExamView();"><strong>10초 자동</strong></button>
+      </div>
+    </div>
+
+    <button class="caller-big-btn next" style="margin-top:auto;" onclick="beginExamCalling()">
+      🎲 랜덤 순서로 시험 불러주기 시작 (${active.length}문제)
+    </button>
+  `;
+}
+
+function toggleExcludeInExam(w) {
+  if (state.excludedWords.includes(w)) {
+    state.excludedWords = state.excludedWords.filter(x => x !== w);
+  } else {
+    state.excludedWords.push(w);
+  }
+  saveState();
+  renderExamView();
+}
+function restoreInExam() {
+  const pageWords = getPageWords().map(x => x.w);
+  state.excludedWords = state.excludedWords.filter(w => !pageWords.includes(w));
+  saveState();
+  renderExamView();
+}
+
+function beginExamCalling() {
+  const active = getActiveWords();
+  if (active.length === 0) {
+    alert("최소 1개 이상의 단어를 포함시켜 주세요!");
+    return;
+  }
+  examState.queue = shuffle(active);
+  examState.idx = 0;
+  examState.peekOpen = false;
+  examState.results = {};
+  examState.queue.forEach(item => { examState.results[item.w] = true; });
+  examState.phase = "calling";
+  renderExamView();
+  triggerCurrentCall();
+}
+
+function triggerCurrentCall() {
+  clearInterval(examAutoTimer);
+  const item = examState.queue[examState.idx];
+  if (!item) return;
+
+  if (examState.callType === "enToKo") {
+    callWordTwice(item.w, "en-US");
+  } else if (examState.callType === "koToEn") {
+    speakText(`${examState.idx + 1}번. ${item.ko}`, "ko-KR", 0.92);
+  } else {
+    callWordTwice(item.def, "en-US");
+  }
+
+  if (examState.autoSec > 0) {
+    let left = examState.autoSec;
+    examAutoTimer = setInterval(() => {
+      left--;
+      const timerEl = document.getElementById("autoTimerTxt");
+      if (timerEl) timerEl.textContent = `${left}초 후 다음 문제로 자동 이동`;
+      if (left <= 0) {
+        clearInterval(examAutoTimer);
+        nextExamCall();
+      }
+    }, 1000);
+  }
+}
+
+function renderExamCalling(wrap) {
+  const total = examState.queue.length;
+  const item = examState.queue[examState.idx];
+  const isLast = examState.idx === total - 1;
+
+  wrap.innerHTML = `
+    <div class="flight-top">
+      <button class="abort-btn" onclick="closeExam()">← 시험 중단</button>
+      <span style="font-size:12px; font-weight:800; color:var(--gold);">🎲 랜덤 출제 중</span>
+    </div>
+
+    <div class="caller-stage">
+      <div class="caller-num">${examState.idx + 1}번 / 총 ${total}문제</div>
+      <div style="font-size:14px; color:#cbd5e1; font-weight:700;">
+        ${examState.callType === 'enToKo' ? '🔊 영어 단어를 듣고 종이에 적어보세요' : examState.callType === 'koToEn' ? '🇰🇷 한글 뜻을 듣고 영단어를 적어보세요' : '📘 영영 풀이를 듣고 영단어를 적어보세요'}
+      </div>
+
+      <div class="caller-shield">
+        ${examState.peekOpen
+          ? `<div style="font-size:26px; font-weight:900; color:var(--gold);">${item.w}</div>
+             <div style="font-size:15px; color:#fff; margin-top:4px;">${item.ko}</div>
+             <div style="font-size:12px; color:var(--accent); margin-top:4px;">${item.def}</div>`
+          : `<div style="font-size:32px; margin-bottom:4px;">🙈</div>
+             <div style="font-size:13px; color:var(--muted); font-weight:700;">정답 가림막 (아이가 보지 못하게 가려져 있어요)</div>`
+        }
+      </div>
+
+      ${examState.autoSec > 0
+        ? `<div id="autoTimerTxt" style="font-size:13px; color:var(--gold); font-weight:800; margin-bottom:10px;">${examState.autoSec}초 후 다음 문제로 자동 이동</div>`
+        : ""
+      }
+
+      <button class="caller-big-btn repeat" onclick="triggerCurrentCall()">🔊 다시 불러주기</button>
+      <button class="caller-big-btn next" onclick="nextExamCall()">${isLast ? '✅ 시험 끝! 채점하러 가기' : '다음 문제 불러주기 ➡'}</button>
+      <button class="caller-big-btn peek" onclick="examState.peekOpen = !examState.peekOpen; renderExamView();">
+        ${examState.peekOpen ? '🙈 정답 다시 가리기' : '👁️ 어른용 정답 살짝 보기'}
+      </button>
+    </div>
+  `;
+}
+
+function nextExamCall() {
+  clearInterval(examAutoTimer);
+  clearTimeout(callRepeatTimer);
+  examState.peekOpen = false;
+  if (examState.idx < examState.queue.length - 1) {
+    examState.idx++;
+    renderExamView();
+    triggerCurrentCall();
+  } else {
+    examState.phase = "grading";
+    renderExamView();
+  }
+}
+
+function renderExamGrading(wrap) {
+  const list = examState.queue;
+  const wrongCount = list.filter(x => !examState.results[x.w]).length;
+  const okCount = list.length - wrongCount;
+
+  wrap.innerHTML = `
+    <div class="flight-top">
+      <button class="abort-btn" onclick="closeExam()">← 닫기</button>
+      <span style="font-size:13px; font-weight:800; color:var(--gold);">📝 부모님·할머니 채점표</span>
+    </div>
+
+    <div class="card" style="padding:12px;">
+      <div style="font-size:14px; font-weight:900; color:#fff; margin-bottom:4px;">
+        맞춘 단어 ${okCount}개 · 틀린 단어 <span style="color:var(--red);">${wrongCount}개</span>
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+        종이 시험지에서 <strong>틀린 단어만 터치해서 ❌ 틀림</strong>으로 바꿔주세요!
+      </div>
+      <div style="max-height:52dvh; overflow-y:auto;">
+        ${list.map((item, idx) => {
+          const isOk = examState.results[item.w];
+          return `
+            <div class="grade-row">
+              <div>
+                <div style="font-size:15px; font-weight:800; color:#fff;">${idx + 1}. ${item.w}</div>
+                <div style="font-size:12px; color:var(--muted);">${item.ko}</div>
+              </div>
+              <button class="grade-toggle ${isOk ? 'ok' : 'ng'}" onclick="toggleGradeItem('${item.w}')">
+                ${isOk ? '⭕ 맞음' : '❌ 틀림'}
+              </button>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+
+    ${wrongCount > 0 ? `
+      <button class="caller-big-btn" style="background:var(--red); color:#fff;" onclick="retestWrongOnly()">
+        🔁 틀린 ${wrongCount}단어만 남기고 바로 재시험!
+      </button>
+    ` : ""}
+    <button class="caller-big-btn next" onclick="finishExamAndReward()">
+      💰 채점 완료 & 코인 받기 (+$${okCount * 20})
+    </button>
+  `;
+}
+
+function toggleGradeItem(w) {
+  examState.results[w] = !examState.results[w];
+  renderExamView();
+}
+
+function applyExamResultsToState() {
+  let okCount = 0;
+  examState.queue.forEach(item => {
+    if (examState.results[item.w]) {
+      okCount++;
+      if (!state.masteredWords.includes(item.w)) state.masteredWords.push(item.w);
+    } else {
+      state.blackbox[item.w] = 0; // 틀린 단어는 블랙박스 특별 관리 등록
+    }
+  });
+  return okCount;
+}
+
+function retestWrongOnly() {
+  applyExamResultsToState();
+  // 맞춘 단어는 현재 페이지 제외 목록에 넣고, 틀린 단어만 활성화
+  examState.queue.forEach(item => {
+    if (examState.results[item.w]) {
+      if (!state.excludedWords.includes(item.w)) state.excludedWords.push(item.w);
+    } else {
+      state.excludedWords = state.excludedWords.filter(w => w !== item.w);
+    }
+  });
+  saveState();
+  beginExamCalling();
+}
+
+function finishExamAndReward() {
+  const okCount = applyExamResultsToState();
+  const plane = getPlane(state.equippedPlane);
+  const earned = Math.round(okCount * 20 * plane.mult);
+  state.money += earned;
+  state.xp += okCount * 10 + 15;
+  state.totalFlights++;
+
+  while (state.xp >= xpNeeded(state.level)) {
+    state.xp -= xpNeeded(state.level);
+    state.level++;
+  }
+  saveState();
+  playTone("win");
+  closeExam();
+}
+
+// ================= 탭 2: 격납고 =================
+function renderHangarTab(box) {
+  let html = `
+    <div class="section-title">
+      <span>✈️ 비행기 컬렉션</span>
+      <span>${state.ownedPlanes.length} / ${PLANES.length} 보유</span>
+    </div>
+  `;
+  PLANES.forEach(p => {
+    const owned = state.ownedPlanes.includes(p.id);
+    const equipped = state.equippedPlane === p.id;
+    let btnHtml = "";
+    if (equipped) btnHtml = `<button class="btn btn-equipped">운항 중</button>`;
+    else if (owned) btnHtml = `<button class="btn btn-equip" onclick="equipPlane('${p.id}')">탑승하기</button>`;
+    else {
+      const canBuy = state.money >= p.cost;
+      btnHtml = `<button class="btn ${canBuy ? 'btn-buy' : 'btn-disabled'}" onclick="buyPlane('${p.id}')">💰 ${p.cost.toLocaleString()}</button>`;
+    }
+    html += `
+      <div class="shop-item ${equipped ? 'equipped' : ''}">
+        <div class="shop-left">
+          <div class="shop-icon">${p.icon}</div>
+          <div>
+            <div class="shop-title">${p.name}</div>
+            <div class="shop-desc">${p.desc}<br><strong style="color:var(--gold)">수익 x${p.mult}</strong> · ${p.seats}석</div>
+          </div>
+        </div>
+        ${btnHtml}
+      </div>
+    `;
+  });
+  box.innerHTML = html;
+}
+
+function buyPlane(id) {
+  const p = getPlane(id);
+  if (state.ownedPlanes.includes(id) || state.money < p.cost) return;
+  state.money -= p.cost;
+  state.ownedPlanes.push(id);
+  state.equippedPlane = id;
+  playTone("buy");
+  saveState();
+  renderMain();
+}
+function equipPlane(id) {
+  if (!state.ownedPlanes.includes(id)) return;
+  state.equippedPlane = id;
+  playTone("ok");
+  saveState();
+  renderMain();
+}
+
+// ================= 탭 3: 서비스 =================
+function renderServiceTab(box) {
+  let html = `<div class="section-title">🛎️ 항공사 서비스 업그레이드</div>`;
+  SERVICES.forEach(s => {
+    const lv = state.services[s.key];
+    const isMax = lv >= s.levels.length;
+    const nextCost = isMax ? 0 : s.costs[lv];
+    const canBuy = !isMax && state.money >= nextCost;
+    html += `
+      <div class="shop-item">
+        <div class="shop-left">
+          <div class="shop-icon">${s.icon}</div>
+          <div>
+            <div class="shop-title">${s.name} <span style="color:var(--accent); font-size:12px;">LV.${lv}</span></div>
+            <div class="shop-desc">
+              현재: <strong style="color:#fff">${s.levels[lv - 1]}</strong><br>
+              ${s.effect(lv)}
+              ${!isMax ? `<br><span style="color:var(--green)">다음: ${s.levels[lv]}</span>` : `<br><span style="color:var(--gold)">★ 최고 등급 달성!</span>`}
+            </div>
+          </div>
+        </div>
+        ${isMax ? `<button class="btn btn-equipped">MAX</button>` : `<button class="btn ${canBuy ? 'btn-buy' : 'btn-disabled'}" onclick="upgradeService('${s.key}')">💰 ${nextCost.toLocaleString()}</button>`}
+      </div>
+    `;
+  });
+  box.innerHTML = html;
+}
+
+function upgradeService(key) {
+  const s = SERVICES.find(x => x.key === key);
+  const lv = state.services[key];
+  if (lv >= s.levels.length) return;
+  const cost = s.costs[lv];
+  if (state.money < cost) return;
+  state.money -= cost;
+  state.services[key] = lv + 1;
+  playTone("buy");
+  saveState();
+  renderMain();
+}
+
+// ================= 탭 4: 단어장 =================
+function renderWordsTab(box) {
+  const filters = [
+    { id: "all", label: "전체 (60)" },
+    { id: "u5_p30", label: "U5·p.30" },
+    { id: "u5_p32", label: "U5·p.32" },
+    { id: "u6_p36", label: "U6·p.36" },
+    { id: "u6_p38", label: "U6·p.38" },
+    { id: "u7_p42", label: "U7·p.42" },
+    { id: "u7_p44", label: "U7·p.44" },
+    { id: "bb", label: `블랙박스 (${Object.keys(state.blackbox).length})` }
+  ];
+
+  const list = WORD_BANK.filter(item => {
+    if (wordFilter === "bb") return item.w in state.blackbox;
+    if (wordFilter === "all") return true;
+    return item.pid === wordFilter;
+  });
+
+  let html = `
+    <div class="filter-bar">
+      ${filters.map(f => `<button class="f-pill ${wordFilter === f.id ? 'active' : ''}" onclick="setWordFilter('${f.id}')">${f.label}</button>`).join("")}
+    </div>
+    <div class="card" style="padding:4px 12px;">
+  `;
+
+  if (list.length === 0) {
+    html += `<div style="padding:24px; text-align:center; color:var(--muted); font-size:13px;">해당 조건의 단어가 없습니다.</div>`;
+  } else {
+    list.forEach(item => {
+      const inBb = item.w in state.blackbox;
+      const streak = state.blackbox[item.w] || 0;
+      const isMastered = state.masteredWords.includes(item.w);
+      const isEx = state.excludedWords.includes(item.w);
+      html += `
+        <div class="word-row" style="${isEx ? 'opacity:0.45;' : ''}">
+          <div>
+            <div class="w-en">
+              <span>${item.w}</span>
+              ${item.core ? `<span class="badge-core">★핵심</span>` : ""}
+              ${inBb ? `<span class="badge-bb">정비 ${streak}/3</span>` : isMastered ? `<span class="badge-ok">완료</span>` : ""}
+              ${isEx ? `<span class="badge-bb">제외됨</span>` : ""}
+            </div>
+            <div class="w-def">${item.def}</div>
+            <div class="w-ko">${item.ko} · Unit ${item.u} (${item.page})</div>
+          </div>
+          <button class="spk-mini" onclick="speakWord('${item.w}')">🔊</button>
+        </div>
+      `;
+    });
+  }
+  html += `</div>`;
+  box.innerHTML = html;
+}
+
+function setWordFilter(f) {
+  wordFilter = f;
+  renderMain();
+}
+
+// ================= 공통 비행 세션 엔진 =================
+let flight = null;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initFlight(config) {
+  const plane = getPlane(state.equippedPlane);
+  flight = {
+    ...config,
+    plane,
+    idx: 0,
+    correct: 0,
+    combo: 0,
+    maxCombo: 0,
+    shield: state.services.crew - 1,
+    ticketMoney: 0,
+    mealMoney: 0,
+    comboMoney: 0,
+    locked: false,
+    typed: "",
+    hintRevealed: 0
+  };
+  document.getElementById("flightOverlay").classList.add("show");
+  renderFlightView();
+}
+
+function flightHudHtml(titleText) {
+  const total = flight.questions.length;
+  const pct = Math.round((flight.idx / total) * 100);
+  return `
+    <div class="flight-top">
+      <button class="abort-btn" onclick="abortFlight()">← 회항</button>
+      <div class="hud-pills">
+        <div class="pill shield">🛡️ ${flight.shield}</div>
+        <div class="pill combo">🔥 ${flight.combo} COMBO</div>
+      </div>
+    </div>
+    <div class="radar-box">
+      <div class="radar-labels">
+        <span>${titleText}</span>
+        <span>${flight.plane.name}</span>
+      </div>
+      <div class="track">
+        <div class="track-fill" style="width:${pct}%;"></div>
+        <div class="track-plane" style="left:${pct}%;">✈️</div>
+      </div>
+    </div>
+  `;
+}
+
+function awardPoint(baseScore = 30) {
+  playTone("ok");
+  flight.correct++;
+  flight.combo++;
+  if (flight.combo > flight.maxCombo) flight.maxCombo = flight.combo;
+
+  const base = Math.round(baseScore * flight.plane.mult);
+  const mealTip = (state.services.meal - 1) * 15;
+  const seatMult = 1 + (state.services.seat - 1) * 0.25;
+  const comboBonus = flight.combo >= 2 ? Math.round(flight.combo * 8 * seatMult) : 0;
+  const gained = base + mealTip + comboBonus;
+
+  flight.ticketMoney += base;
+  flight.mealMoney += mealTip;
+  flight.comboMoney += comboBonus;
+  return gained;
+}
+
+function recordWrong(wordStr) {
+  playTone("wrong");
+  if (wordStr && WORD_BANK.some(x => x.w === wordStr)) {
+    state.blackbox[wordStr] = 0;
+  }
+  if (flight.shield > 0) {
+    flight.shield--;
+    return "shield";
+  } else {
+    flight.combo = 0;
+    return "reset";
+  }
+}
+
+function recordSpellingSuccess(wordStr) {
+  if (!state.masteredWords.includes(wordStr)) state.masteredWords.push(wordStr);
+  if (wordStr in state.blackbox) {
+    state.blackbox[wordStr] = (state.blackbox[wordStr] || 0) + 1;
+    if (state.blackbox[wordStr] >= 3) {
+      delete state.blackbox[wordStr];
+      return "cleared";
+    }
+    return `streak_${state.blackbox[wordStr]}`;
+  }
+  return "normal";
+}
+
+function startEngEngMission() {
+  const active = getActiveWords();
+  if (active.length === 0) {
+    alert("포함된 단어가 없습니다. '제외할 단어 설정'에서 단어를 포함시켜 주세요!");
+    return;
+  }
+  const meta = getPageMeta();
+  const pool = shuffle(active).slice(0, 10);
+  const selected = pool.map((item, i) => ({
+    item,
+    subMode: i % 2 === 0 ? "defToWord" : "wordToDef"
+  }));
+  initFlight({
+    type: "engeng",
+    title: `🛰️ 영영 매칭 (${meta.label})`,
+    questions: selected,
+    routeBonus: 120,
+    routeXp: 65
+  });
+}
+
+function startClozeMission() {
+  const meta = getPageMeta();
+  const unitCloze = meta.u ? CLOZE_BANK.filter(c => c.u === meta.u) : CLOZE_BANK;
+  const qs = shuffle(unitCloze).slice(0, 7);
+  initFlight({
+    type: "cloze",
+    title: `📖 리딩·빈칸 (${meta.u ? 'Unit ' + meta.u : '전체'})`,
+    questions: qs,
+    routeBonus: 150,
+    routeXp: 80
+  });
+}
+
+function startSpellingMission() {
+  const active = getActiveWords();
+  if (active.length === 0) {
+    alert("포함된 단어가 없습니다. '제외할 단어 설정'에서 단어를 포함시켜 주세요!");
+    return;
+  }
+  const meta = getPageMeta();
+  const qs = shuffle(active).slice(0, 10);
+  initFlight({
+    type: "spelling",
+    title: `⌨️ 철자 관제탑 (${meta.label})`,
+    questions: qs,
+    routeBonus: 180,
+    routeXp: 95
+  });
+}
+
+function startBlackboxMission() {
+  const keys = Object.keys(state.blackbox);
+  if (keys.length === 0) return;
+  const qs = shuffle(WORD_BANK.filter(x => keys.includes(x.w))).slice(0, 8);
+  initFlight({
+    type: "blackbox",
+    title: "🚨 철자 블랙박스 정비",
+    questions: qs,
+    routeBonus: 220,
+    routeXp: 110
+  });
+}
+
+function renderFlightView() {
+  const wrap = document.getElementById("flightWrap");
+  if (flight.type === "engeng") renderEngEngStep(wrap);
+  else if (flight.type === "cloze") renderClozeStep(wrap);
+  else if (flight.type === "spelling" || flight.type === "blackbox") renderSpellingStep(wrap);
+  else if (flight.type === "crossword") renderCrosswordStep(wrap);
+}
+
+// --- 영영 매칭 렌더링 ---
+function renderEngEngStep(wrap) {
+  const q = flight.questions[flight.idx];
+  const target = q.item;
+  // 보기는 같은 페이지 단어 우선, 부족하면 전체에서 보충
+  const samePageOthers = getPageWords().filter(x => x.w !== target.w);
+  const distractorPool = samePageOthers.length >= 3 ? samePageOthers : WORD_BANK.filter(x => x.w !== target.w);
+  const others = shuffle(distractorPool).slice(0, 3);
+  const choices = shuffle([target, ...others]);
+
+  const isDefToWord = q.subMode === "defToWord";
+  wrap.innerHTML = `
+    ${flightHudHtml(flight.title)}
+    <div class="quiz-card">
+      <div class="float-reward" id="floatReward"></div>
+      <div class="quiz-step">문제 ${flight.idx + 1} / ${flight.questions.length} · ${isDefToWord ? '영영 풀이에 맞는 단어는?' : '단어에 맞는 영영 풀이는?'}</div>
+      ${isDefToWord
+        ? `<div class="quiz-def">"${target.def}"</div>
+           <button class="speak-btn" onclick="speakWord('${target.def.replace(/'/g, "\\'")}')">🔊 영영 풀이 듣기</button>`
+        : `<div class="quiz-word">${target.w} ${target.core ? '<span class="badge-core">★핵심</span>' : ''}</div>
+           <button class="speak-btn" onclick="speakWord('${target.w}')">🔊 단어 발음 듣기</button>`
+      }
+    </div>
+    <div class="options" id="optBox"></div>
+    <div class="feedback-bar" id="fbBar"></div>
+  `;
+
+  const box = document.getElementById("optBox");
+  choices.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = isDefToWord ? c.w : c.def;
+    btn.onclick = () => {
+      if (flight.locked) return;
+      flight.locked = true;
+      const ok = c.w === target.w;
+      const fb = document.getElementById("fbBar");
+      if (ok) {
+        btn.classList.add("correct");
+        if (!state.masteredWords.includes(target.w)) state.masteredWords.push(target.w);
+        const gained = awardPoint(30);
+        showPop(`+$${gained}`);
+        fb.style.color = "var(--green)";
+        fb.textContent = `✅ 정답! (${target.w} = ${target.ko})`;
+      } else {
+        btn.classList.add("wrong");
+        document.querySelectorAll(".opt-btn").forEach(b => {
+          if (b.textContent === (isDefToWord ? target.w : target.def)) b.classList.add("correct");
+        });
+        const sh = recordWrong(target.w);
+        fb.style.color = sh === "shield" ? "var(--accent)" : "var(--red)";
+        fb.textContent = sh === "shield"
+          ? `🛡️ 실드 방어! 정답: ${target.w} (${target.ko}) · 블랙박스 등록`
+          : `❌ 정답: ${target.w} (${target.ko}) · 블랙박스 등록됨`;
+      }
+      saveState();
+      setTimeout(nextFlightStep, ok ? 750 : 1400);
+    };
+    box.appendChild(btn);
+  });
+
+  speakWord(isDefToWord ? target.def : target.w);
+}
+
+// --- 리딩 & 문장 빈칸 렌더링 ---
+function renderClozeStep(wrap) {
+  const q = flight.questions[flight.idx];
+  const choices = shuffle(q.choices);
+  const formattedPassage = q.passage
+    ? q.passage.replace("( ____ )", `<span class="blank-slot">?</span>`)
+    : null;
+  const formattedSentence = q.sentence.replace("______", `<span class="blank-slot">?</span>`);
+
+  wrap.innerHTML = `
+    ${flightHudHtml(flight.title)}
+    <div class="quiz-card">
+      <div class="float-reward" id="floatReward"></div>
+      <div class="quiz-step">${q.tag} (${flight.idx + 1} / ${flight.questions.length})</div>
+      ${formattedPassage
+        ? `<div class="reading-passage">${formattedPassage}</div>`
+        : `<div class="quiz-def">${formattedSentence}</div>`
+      }
+      <button class="speak-btn" onclick="speakWord('${q.sentence.replace("______", q.answer).replace(/'/g, "\\'")}')">🔊 전체 문장 듣기</button>
+    </div>
+    <div class="options" id="optBox"></div>
+    <div class="feedback-bar" id="fbBar"></div>
+  `;
+
+  const box = document.getElementById("optBox");
+  choices.forEach(wordOpt => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = wordOpt;
+    btn.onclick = () => {
+      if (flight.locked) return;
+      flight.locked = true;
+      const ok = wordOpt === q.answer;
+      const fb = document.getElementById("fbBar");
+      document.querySelectorAll(".blank-slot").forEach(s => s.textContent = q.answer);
+      if (ok) {
+        btn.classList.add("correct");
+        const gained = awardPoint(35);
+        showPop(`+$${gained}`);
+        fb.style.color = "var(--green)";
+        fb.textContent = `✅ 문맥 완벽 일치! (+$${gained})`;
+      } else {
+        btn.classList.add("wrong");
+        document.querySelectorAll(".opt-btn").forEach(b => {
+          if (b.textContent === q.answer) b.classList.add("correct");
+        });
+        const baseWord = WORD_BANK.find(x => q.answer.startsWith(x.w.slice(0, 4)));
+        const sh = recordWrong(baseWord ? baseWord.w : null);
+        fb.style.color = sh === "shield" ? "var(--accent)" : "var(--red)";
+        fb.textContent = sh === "shield"
+          ? `🛡️ 실드 발동! 정답은 "${q.answer}"`
+          : `❌ 정답은 "${q.answer}"`;
+      }
+      saveState();
+      setTimeout(nextFlightStep, ok ? 800 : 1450);
+    };
+    box.appendChild(btn);
+  });
+}
+
+// --- 철자 입력 ---
+function renderSpellingStep(wrap) {
+  const target = flight.questions[flight.idx];
+  const streak = state.blackbox[target.w] || 0;
+  const rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+
+  let slotsHtml = "";
+  for (let i = 0; i < target.w.length; i++) {
+    const ch = flight.typed[i] || "";
+    slotsHtml += `<div class="s-box ${ch ? 'filled' : ''}" id="sb_${i}">${ch}</div>`;
+  }
+
+  wrap.innerHTML = `
+    ${flightHudHtml(flight.title)}
+    <div class="quiz-card" style="padding:14px 12px;">
+      <div class="float-reward" id="floatReward"></div>
+      <div class="quiz-step">
+        문제 ${flight.idx + 1} / ${flight.questions.length}
+        ${target.w in state.blackbox ? ` · <span style="color:var(--red);">블랙박스 연속 ${streak}/3회</span>` : ""}
+      </div>
+      <div class="quiz-def" style="font-size:15px; margin:4px 0;">"${target.def}"</div>
+      <div style="font-size:13px; color:var(--gold); font-weight:800; margin-bottom:8px;">뜻: ${target.ko} (${target.w.length}글자)</div>
+      <div style="display:flex; justify-content:center; gap:8px;">
+        <button class="speak-btn" onclick="speakWord('${target.w}')">🔊 발음 듣기</button>
+        <button class="speak-btn" style="background:rgba(251,191,36,0.16); border-color:var(--gold); color:var(--gold);" onclick="revealSpellLetter()">💡 앞글자 힌트</button>
+      </div>
+      <div class="spell-slots">${slotsHtml}</div>
+    </div>
+    <div class="feedback-bar" id="fbBar"></div>
+    <div class="kbd">
+      ${rows.map(r => `
+        <div class="kbd-row">
+          ${r.split("").map(k => `<button class="key-btn" onclick="pressSpellKey('${k}')">${k}</button>`).join("")}
+        </div>
+      `).join("")}
+      <div class="kbd-row">
+        <button class="key-btn wide" onclick="pressSpellBack()">⌫ 지우기</button>
+        <button class="key-btn submit" onclick="submitSpelling()">확인 ✈</button>
+      </div>
+    </div>
+  `;
+  if (flight.typed.length === 0) speakWord(target.w);
+}
+
+function pressSpellKey(ch) {
+  if (flight.locked) return;
+  const target = flight.questions[flight.idx];
+  if (flight.typed.length < target.w.length) {
+    flight.typed += ch;
+    renderFlightView();
+  }
+}
+function pressSpellBack() {
+  if (flight.locked) return;
+  if (flight.typed.length > 0) {
+    flight.typed = flight.typed.slice(0, -1);
+    renderFlightView();
+  }
+}
+function revealSpellLetter() {
+  if (flight.locked) return;
+  const target = flight.questions[flight.idx];
+  const nextIdx = Math.min(target.w.length - 1, flight.hintRevealed + 1);
+  flight.hintRevealed = nextIdx;
+  flight.typed = target.w.slice(0, nextIdx);
+  renderFlightView();
+}
+
+function submitSpelling() {
+  if (flight.locked) return;
+  const target = flight.questions[flight.idx];
+  if (flight.typed.length < target.w.length) {
+    document.getElementById("fbBar").style.color = "var(--gold)";
+    document.getElementById("fbBar").textContent = `${target.w.length}글자를 모두 입력해 주세요!`;
+    return;
+  }
+  flight.locked = true;
+  const ok = flight.typed.toLowerCase() === target.w.toLowerCase();
+  const fb = document.getElementById("fbBar");
+
+  for (let i = 0; i < target.w.length; i++) {
+    const box = document.getElementById(`sb_${i}`);
+    if (box) {
+      const charMatch = (flight.typed[i] || "").toLowerCase() === target.w[i].toLowerCase();
+      box.classList.add(charMatch ? "good" : "bad");
+      if (!charMatch) box.textContent = target.w[i];
+    }
+  }
+
+  if (ok) {
+    const gained = awardPoint(45);
+    const status = recordSpellingSuccess(target.w);
+    showPop(`+$${gained}`);
+    fb.style.color = "var(--green)";
+    if (status === "cleared") fb.textContent = `🎉 3회 연속 성공! "${target.w}" 블랙박스 정비 완료!`;
+    else if (status.startsWith("streak_")) fb.textContent = `✅ 철자 정확! (블랙박스 연속 ${status.split("_")[1]}/3회)`;
+    else fb.textContent = `✅ 완벽한 스펠링! (+$${gained})`;
+  } else {
+    const sh = recordWrong(target.w);
+    fb.style.color = sh === "shield" ? "var(--accent)" : "var(--red)";
+    fb.textContent = `❌ 정답: ${target.w} (틀린 글자 빨간색 표시 · 블랙박스 0/3 초기화)`;
+  }
+
+  saveState();
+  setTimeout(nextFlightStep, ok ? 950 : 1800);
+}
+
+function nextFlightStep() {
+  flight.idx++;
+  flight.typed = "";
+  flight.hintRevealed = 0;
+  flight.locked = false;
+  if (flight.idx < flight.questions.length) renderFlightView();
+  else finishFlight();
+}
+
+function showPop(txt) {
+  const el = document.getElementById("floatReward");
+  if (!el) return;
+  el.textContent = txt;
+  el.classList.add("pop");
+  setTimeout(() => el.classList.remove("pop"), 550);
+}
+
+// ================= 크로스워드 퍼즐 엔진 =================
+function startCrossword(cwIdx) {
+  const cw = CROSSWORDS[cwIdx];
+  const plane = getPlane(state.equippedPlane);
+  const grid = Array.from({ length: cw.rows }, () => Array(cw.cols).fill(null));
+  cw.words.forEach((wObj, wIdx) => {
+    for (let i = 0; i < wObj.ans.length; i++) {
+      const r = wObj.dir === "A" ? wObj.r : wObj.r + i;
+      const c = wObj.dir === "A" ? wObj.c + i : wObj.c;
+      if (!grid[r][c]) {
+        grid[r][c] = { ans: wObj.ans[i], val: "", num: i === 0 ? wObj.num : null, words: [wIdx] };
+      } else {
+        if (i === 0 && !grid[r][c].num) grid[r][c].num = wObj.num;
+        grid[r][c].words.push(wIdx);
+      }
+    }
+  });
+
+  flight = {
+    type: "crossword",
+    title: `🧩 ${cw.title}`,
+    cw,
+    grid,
+    activeWordIdx: 0,
+    cursorR: cw.words[0].r,
+    cursorC: cw.words[0].c,
+    plane,
+    questions: cw.words,
+    idx: 0,
+    correct: 0,
+    combo: 0,
+    maxCombo: 0,
+    shield: state.services.crew - 1,
+    ticketMoney: 0,
+    mealMoney: 0,
+    comboMoney: 0,
+    routeBonus: 300,
+    routeXp: 140
+  };
+  document.getElementById("flightOverlay").classList.add("show");
+  renderFlightView();
+}
+
+function isWordSolved(wIdx) {
+  const wObj = flight.cw.words[wIdx];
+  for (let i = 0; i < wObj.ans.length; i++) {
+    const r = wObj.dir === "A" ? wObj.r : wObj.r + i;
+    const c = wObj.dir === "A" ? wObj.c + i : wObj.c;
+    if (flight.grid[r][c].val !== wObj.ans[i]) return false;
+  }
+  return true;
+}
+
+function renderCrosswordStep(wrap) {
+  const cw = flight.cw;
+  const activeW = cw.words[flight.activeWordIdx];
+  const solvedWords = cw.words.map((_, i) => isWordSolved(i));
+  const solvedCount = solvedWords.filter(Boolean).length;
+  flight.idx = solvedCount;
+  flight.correct = solvedCount;
+
+  const activeCells = new Set();
+  for (let i = 0; i < activeW.ans.length; i++) {
+    const r = activeW.dir === "A" ? activeW.r : activeW.r + i;
+    const c = activeW.dir === "A" ? activeW.c + i : activeW.c;
+    activeCells.add(`${r},${c}`);
+  }
+
+  let boardHtml = `<div class="cw-grid" style="grid-template-columns: repeat(${cw.cols}, 30px);">`;
+  for (let r = 0; r < cw.rows; r++) {
+    for (let c = 0; c < cw.cols; c++) {
+      const cell = flight.grid[r][c];
+      if (!cell) {
+        boardHtml += `<div class="cw-cell empty"></div>`;
+      } else {
+        const isCursor = r === flight.cursorR && c === flight.cursorC;
+        const inWord = activeCells.has(`${r},${c}`);
+        const cellDone = cell.words.some(wi => solvedWords[wi]);
+        boardHtml += `
+          <div class="cw-cell active-cell ${inWord ? 'word-hi' : ''} ${cellDone ? 'word-done' : ''} ${isCursor ? 'cursor-hi' : ''}"
+               onclick="tapCwCell(${r}, ${c})">
+            ${cell.num ? `<span class="cw-num">${cell.num}</span>` : ""}
+            <span>${cell.val}</span>
+          </div>
+        `;
+      }
+    }
+  }
+  boardHtml += `</div>`;
+
+  const rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+  wrap.innerHTML = `
+    ${flightHudHtml(`${flight.title} (${solvedCount}/${cw.words.length})`)}
+    <div class="cw-board-wrap">${boardHtml}</div>
+    <div class="cw-clue-box">
+      <div class="cw-clue-head" style="display:flex; justify-content:space-between;">
+        <span>${activeW.dir === 'A' ? '가로 (Across)' : '세로 (Down)'} · ${activeW.ans.length}글자</span>
+        <span style="color:var(--accent); cursor:pointer;" onclick="cwHintLetter()">💡 1글자 힌트</span>
+      </div>
+      <div class="cw-clue-text">${activeW.clue}</div>
+    </div>
+    <div class="kbd">
+      ${rows.map(r => `
+        <div class="kbd-row">
+          ${r.split("").map(k => `<button class="key-btn" style="height:38px;" onclick="pressCwKey('${k}')">${k}</button>`).join("")}
+        </div>
+      `).join("")}
+      <div class="kbd-row">
+        <button class="key-btn wide" style="height:38px;" onclick="pressCwBack()">⌫ 지우기</button>
+        <button class="key-btn wide" style="height:38px;" onclick="nextCwWord()">다음 힌트 ↻</button>
+      </div>
+    </div>
+  `;
+}
+
+function tapCwCell(r, c) {
+  const cell = flight.grid[r][c];
+  if (!cell) return;
+  if (flight.cursorR === r && flight.cursorC === c && cell.words.length > 1) {
+    const other = cell.words.find(wi => wi !== flight.activeWordIdx);
+    if (other !== undefined) flight.activeWordIdx = other;
+  } else if (!cell.words.includes(flight.activeWordIdx)) {
+    flight.activeWordIdx = cell.words[0];
+  }
+  flight.cursorR = r;
+  flight.cursorC = c;
+  renderFlightView();
+}
+
+function nextCwWord() {
+  flight.activeWordIdx = (flight.activeWordIdx + 1) % flight.cw.words.length;
+  const wObj = flight.cw.words[flight.activeWordIdx];
+  flight.cursorR = wObj.r;
+  flight.cursorC = wObj.c;
+  renderFlightView();
+}
+
+function cwHintLetter() {
+  const cell = flight.grid[flight.cursorR][flight.cursorC];
+  if (!cell) return;
+  pressCwKey(cell.ans);
+}
+
+function pressCwKey(ch) {
+  const cell = flight.grid[flight.cursorR][flight.cursorC];
+  if (!cell) return;
+  cell.val = ch;
+
+  const wObj = flight.cw.words[flight.activeWordIdx];
+  if (isWordSolved(flight.activeWordIdx)) {
+    playTone("ok");
+    speakWord(wObj.ans.toLowerCase());
+    if (!state.masteredWords.includes(wObj.ans.toLowerCase())) {
+      state.masteredWords.push(wObj.ans.toLowerCase());
+    }
+    if (flight.cw.words.every((_, i) => isWordSolved(i))) {
+      flight.ticketMoney = Math.round(140 * flight.plane.mult);
+      if (!state.solvedCrosswords.includes(flight.cw.id)) {
+        state.solvedCrosswords.push(flight.cw.id);
+      }
+      saveState();
+      setTimeout(finishFlight, 650);
+      return;
+    }
+    const nextUnsolved = flight.cw.words.findIndex((_, i) => !isWordSolved(i));
+    if (nextUnsolved >= 0) {
+      flight.activeWordIdx = nextUnsolved;
+      flight.cursorR = flight.cw.words[nextUnsolved].r;
+      flight.cursorC = flight.cw.words[nextUnsolved].c;
+    }
+    renderFlightView();
+    return;
+  }
+
+  for (let i = 0; i < wObj.ans.length; i++) {
+    const r = wObj.dir === "A" ? wObj.r : wObj.r + i;
+    const c = wObj.dir === "A" ? wObj.c + i : wObj.c;
+    if (!flight.grid[r][c].val) {
+      flight.cursorR = r;
+      flight.cursorC = c;
+      break;
+    }
+  }
+  renderFlightView();
+}
+
+function pressCwBack() {
+  const cell = flight.grid[flight.cursorR][flight.cursorC];
+  if (!cell) return;
+  if (cell.val) {
+    cell.val = "";
+  } else {
+    const wObj = flight.cw.words[flight.activeWordIdx];
+    const idxInW = wObj.dir === "A" ? flight.cursorC - wObj.c : flight.cursorR - wObj.r;
+    if (idxInW > 0) {
+      const pr = wObj.dir === "A" ? wObj.r : wObj.r + idxInW - 1;
+      const pc = wObj.dir === "A" ? wObj.c + idxInW - 1 : wObj.c;
+      flight.cursorR = pr;
+      flight.cursorC = pc;
+      flight.grid[pr][pc].val = "";
+    }
+  }
+  renderFlightView();
+}
+
+// ================= 비행 종료 정산 =================
+function finishFlight() {
+  const total = flight.questions.length;
+  const acc = Math.round((flight.correct / total) * 100);
+  const clearBonus = acc >= 60 ? Math.round(flight.routeBonus * flight.plane.mult) : 0;
+  const totalEarned = flight.ticketMoney + flight.mealMoney + flight.comboMoney + clearBonus;
+  const gainedXp = Math.round(flight.routeXp * (acc / 100)) + 20;
+
+  state.money += totalEarned;
+  state.xp += gainedXp;
+  state.totalFlights++;
+
+  let leveledUp = false;
+  while (state.xp >= xpNeeded(state.level)) {
+    state.xp -= xpNeeded(state.level);
+    state.level++;
+    leveledUp = true;
+  }
+  saveState();
+  playTone("win");
+
+  document.getElementById("resTitle").textContent = leveledUp ? `🎉 항공사 LV.${state.level} 승급!` : (acc === 100 ? "🏆 퍼펙트 착륙!" : "🛬 착륙 완료!");
+  document.getElementById("resSub").textContent = `정확도 ${acc}% (${flight.correct}/${total}) · EXP +${gainedXp}`;
+  document.getElementById("resReceipt").innerHTML = `
+    <div class="receipt-row"><span>기본 운항 수익 (${flight.plane.name})</span><span>+$${flight.ticketMoney.toLocaleString()}</span></div>
+    <div class="receipt-row"><span>기내식 보너스</span><span>+$${flight.mealMoney.toLocaleString()}</span></div>
+    <div class="receipt-row"><span>좌석 콤보 보너스</span><span>+$${flight.comboMoney.toLocaleString()}</span></div>
+    <div class="receipt-row"><span>노선 완주 보너스</span><span>+$${clearBonus.toLocaleString()}</span></div>
+    <div class="receipt-row"><span>총 정산 수익</span><span>💰 $${totalEarned.toLocaleString()}</span></div>
+  `;
+  document.getElementById("resultModal").classList.add("show");
+}
+
+function closeResult() {
+  document.getElementById("resultModal").classList.remove("show");
+  document.getElementById("flightOverlay").classList.remove("show");
+  flight = null;
+  renderMain();
+}
+
+function abortFlight() {
+  if (confirm("비행을 중단하고 공항으로 회항할까요?")) {
+    document.getElementById("flightOverlay").classList.remove("show");
+    flight = null;
+    renderMain();
+  }
+}
+
+renderMain();
+</script>
+</body>
+</html>
