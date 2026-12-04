@@ -1064,14 +1064,14 @@ function renderWorldMapSVG() {
   const main = state.mainHub || "ICN";
   const lv = state.hubLevel;
   const nodes = {
-    ICN: { x: 276, y: 66, label: "인천 ICN", minLv: main === "ICN" ? 1 : 2 },
-    HKG: { x: 256, y: 92, label: "홍콩 HKG", minLv: main === "HKG" ? 1 : 2 },
-    NRT: { x: 298, y: 69, label: "도쿄 NRT", minLv: 1 },
-    SIN: { x: 244, y: 120, label: "싱가포르 SIN", minLv: 2 },
-    SYD: { x: 300, y: 158, label: "시드니 SYD", minLv: 3 },
-    LHR: { x: 168, y: 50, label: "런던 LHR", minLv: 3 },
-    CDG: { x: 176, y: 60, label: "파리 CDG", minLv: 4 },
-    JFK: { x: 96,  y: 66, label: "뉴욕 JFK", minLv: 4 }
+    ICN: { x: 283, y: 65, lx: -5, ly: -7,  minLv: main === "ICN" ? 1 : 2 },
+    HKG: { x: 263, y: 87, lx: -4, ly: 11,  minLv: main === "HKG" ? 1 : 2 },
+    NRT: { x: 299, y: 66, lx: 6,  ly: 11,  minLv: 1 },
+    SIN: { x: 250, y: 115,lx: 0,  ly: 11,  minLv: 2 },
+    SYD: { x: 310, y: 154,lx: -2, ly: 11,  minLv: 3 },
+    LHR: { x: 157, y: 49, lx: -5, ly: -7,  minLv: 3 },
+    CDG: { x: 165, y: 57, lx: 7,  ly: 10,  minLv: 4 },
+    JFK: { x: 94,  y: 63, lx: 4,  ly: 11,  minLv: 4 }
   };
 
   const routes = [
@@ -1092,10 +1092,10 @@ function renderWorldMapSVG() {
     return `
       <path d="M${p1.x},${p1.y} Q${mx},${my} ${p2.x},${p2.y}"
             fill="none"
-            stroke="${unlocked ? '#38bdf8' : '#263c66'}"
-            stroke-width="${unlocked ? '2' : '1.2'}"
+            stroke="${unlocked ? '#38bdf8' : '#2c4875'}"
+            stroke-width="${unlocked ? '2' : '1.1'}"
             class="${unlocked ? 'dash-flow' : ''}"
-            opacity="${unlocked ? '0.9' : '0.45'}"/>
+            opacity="${unlocked ? '0.95' : '0.45'}"/>
     `;
   }).join("");
 
@@ -1104,34 +1104,58 @@ function renderWorldMapSVG() {
     const isMain = code === main;
     return `
       <g style="cursor:pointer;" onclick="inspectHubNode('${code}', ${n.minLv})">
-        ${isMain ? `<circle cx="${n.x}" cy="${n.y}" r="9" fill="rgba(251,191,36,0.25)" class="pulse-dot"/>` : ""}
-        <circle cx="${n.x}" cy="${n.y}" r="${isMain ? 5 : 3.8}" fill="${isMain ? '#fbbf24' : unlocked ? '#34d399' : '#475569'}" stroke="#091326" stroke-width="1.5"/>
-        <text x="${n.x}" y="${n.y + 12}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${unlocked ? '#f1f5f9' : '#64748b'}">${code}${unlocked ? '' : '🔒'}</text>
+        ${isMain ? `<circle cx="${n.x}" cy="${n.y}" r="8.5" fill="rgba(251,191,36,0.28)" class="pulse-dot"/>` : ""}
+        <circle cx="${n.x}" cy="${n.y}" r="${isMain ? 4.5 : 3.5}" fill="${isMain ? '#fbbf24' : unlocked ? '#34d399' : '#64748b'}" stroke="#071326" stroke-width="1.3"/>
+        <text x="${n.x + n.lx}" y="${n.y + n.ly}" text-anchor="middle" font-size="8" font-weight="900" fill="${unlocked ? '#f8fafc' : '#94a3b8'}">${code}${unlocked ? '' : '🔒'}</text>
       </g>
     `;
   }).join("");
 
   return `
     <svg class="vh-svg" viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg">
-      <rect width="360" height="185" fill="#09152b"/>
-      <!-- 레이더 그리드 -->
-      <line x1="0" y1="60" x2="360" y2="60" stroke="#13264a" stroke-width="1"/>
-      <line x1="0" y1="120" x2="360" y2="120" stroke="#13264a" stroke-width="1"/>
-      <line x1="120" y1="0" x2="120" y2="185" stroke="#13264a" stroke-width="1"/>
-      <line x1="240" y1="0" x2="240" y2="185" stroke="#13264a" stroke-width="1"/>
-      <!-- 간략 세계 대륙 실루엣 -->
-      <path d="M26,42 L106,34 L120,68 L94,95 L64,90 L44,72 Z" fill="#172c52"/>
-      <path d="M84,102 L114,108 L104,162 L84,154 Z" fill="#172c52"/>
-      <path d="M150,36 L205,34 L212,68 L156,70 Z" fill="#172c52"/>
-      <path d="M156,76 L208,78 L200,148 L166,144 Z" fill="#172c52"/>
-      <path d="M210,36 L306,40 L312,96 L252,116 L218,92 Z" fill="#1b3563"/>
-      <path d="M276,136 L320,138 L314,170 L274,166 Z" fill="#172c52"/>
+      <!-- 바다 배경 및 위경도선 -->
+      <rect width="360" height="185" fill="#07142b"/>
+      <line x1="0" y1="62" x2="360" y2="62" stroke="#10254a" stroke-width="0.9"/>
+      <line x1="0" y1="115" x2="360" y2="115" stroke="#10254a" stroke-width="0.9"/>
+      <line x1="120" y1="0" x2="120" y2="185" stroke="#10254a" stroke-width="0.9"/>
+      <line x1="240" y1="0" x2="240" y2="185" stroke="#10254a" stroke-width="0.9"/>
+
+      <!-- 대륙 해안선 (북미·그린란드·남미·유럽·아프리카·아시아·일본·호주) -->
+      <g fill="#1f4278" stroke="#3e72bf" stroke-width="1" stroke-linejoin="round">
+        <!-- 북아메리카 -->
+        <path d="M12,44 L28,34 L52,28 L76,28 L82,38 L92,32 L108,42 L102,54 L94,64 L85,74 L83,86 L78,84 L74,78 L65,80 L62,92 L70,104 L65,106 L54,94 L46,80 L48,88 L43,86 L38,68 L30,52 L20,48 Z"/>
+        <!-- 그린란드 -->
+        <path d="M112,18 L134,16 L138,30 L122,38 L112,30 Z"/>
+        <!-- 남아메리카 -->
+        <path d="M72,106 L90,106 L112,122 L108,142 L92,168 L85,168 L82,144 L70,126 Z"/>
+        <!-- 영국 & 아일랜드 -->
+        <path d="M153,43 L159,42 L160,52 L153,53 Z"/>
+        <path d="M147,46 L151,45 L151,51 L147,51 Z"/>
+        <!-- 유럽 본토 & 스칸디나비아 -->
+        <path d="M151,67 L153,59 L161,55 L168,51 L172,44 L170,34 L182,22 L196,23 L194,38 L212,34 L212,66 L192,67 L186,70 L183,64 L178,69 L174,68 L173,62 L164,63 L158,69 Z"/>
+        <!-- 아프리카 & 마다가스카르 -->
+        <path d="M151,73 L172,72 L192,75 L202,88 L210,94 L198,116 L190,144 L181,144 L175,114 L164,104 L150,102 L147,88 Z"/>
+        <path d="M205,124 L210,122 L209,136 L204,136 Z"/>
+        <!-- 아시아 (중동·인도·동남아·중국·한반도·시베리아) -->
+        <path d="M212,34 L256,26 L308,32 L332,40 L314,50 L294,48 L286,58 L286,70 L281,70 L280,61 L275,64 L276,78 L264,88 L259,102 L251,105 L252,115 L248,115 L245,101 L238,90 L228,106 L222,105 L216,86 L212,86 L216,92 L204,95 L195,82 L196,74 L212,66 Z"/>
+        <!-- 일본 열도 & 대만 & 동남아 섬 -->
+        <path d="M296,52 L303,50 L304,56 L297,57 Z"/>
+        <path d="M298,59 L302,60 L299,70 L291,73 L290,69 L296,66 Z"/>
+        <path d="M271,86 L274,86 L273,91 L270,91 Z"/>
+        <path d="M272,96 L277,97 L276,108 L271,106 Z"/>
+        <path d="M258,113 L268,113 L267,122 L257,121 Z"/>
+        <!-- 호주 & 뉴질랜드 -->
+        <path d="M276,138 L292,134 L302,130 L314,142 L312,158 L298,162 L288,154 L274,154 Z"/>
+        <path d="M324,162 L330,158 L328,170 L322,172 Z"/>
+      </g>
+
       ${routeSvg}
       ${dotsSvg}
-      <text x="10" y="16" font-size="9.5" font-weight="800" fill="#38bdf8">주공항: ${main === 'ICN' ? '인천(ICN)' : '홍콩(HKG)'} · 운임 배율 x${getHubTier().fareMult}</text>
+      <text x="10" y="15" font-size="9.5" font-weight="800" fill="#38bdf8">주공항: ${main === 'ICN' ? '인천(ICN)' : '홍콩(HKG)'} · 운임 배율 x${getHubTier().fareMult}</text>
     </svg>
   `;
 }
+
 
 function renderApronSVG() {
   const tier = getHubTier();
